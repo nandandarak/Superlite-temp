@@ -1,3 +1,5 @@
+import DataContainmentAnimation from "./DataContainmentAnimation";
+
 const SuperLiteDifference = () => {
   return (
     <section className="py-24 px-6 bg-background">
@@ -6,6 +8,8 @@ const SuperLiteDifference = () => {
           <h2 className="mb-6">The SuperLite Difference</h2>
           <div className="w-20 h-1 bg-secondary mx-auto mb-8" />
         </div>
+
+        <DataContainmentAnimation />
 
         <div className="space-y-8 text-lg leading-relaxed text-foreground/90">
           <p>
