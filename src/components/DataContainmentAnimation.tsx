@@ -191,13 +191,10 @@ const DataContainmentAnimation = () => {
   }, []);
 
   return (
-    <div className="w-full h-[300px] md:h-[400px] flex items-center justify-center my-12">
-      <canvas
-        ref={canvasRef}
-        className="w-full h-full"
-        style={{ maxWidth: '600px' }}
-      />
-    </div>
+    <canvas
+      ref={canvasRef}
+      className="w-full h-full opacity-30"
+    />
   );
 };
 

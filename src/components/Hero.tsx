@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import heroImage from "@/assets/hero-bg.jpg";
+import DataContainmentAnimation from "./DataContainmentAnimation";
 
 const Hero = () => {
   const handleRequestDemo = () => {
@@ -10,14 +10,9 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src={heroImage} 
-          alt="Secure AI Network Infrastructure" 
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/90 to-primary/85" />
+      {/* Background Animation */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-br from-primary via-primary/95 to-primary/90">
+        <DataContainmentAnimation />
       </div>
 
       {/* Content */}
