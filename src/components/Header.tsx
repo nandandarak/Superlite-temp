@@ -1,8 +1,11 @@
 import { Button } from "@/components/ui/button";
+import { useAnalytics } from "@/hooks/use-analytics";
 
 const Header = () => {
+  const { logButtonClick } = useAnalytics();
+
   const handleRequestDemo = () => {
-    console.log("Demo requested from header:", { timestamp: new Date().toISOString() });
+    logButtonClick("Request Demo", "header");
     alert("Thank you for your interest! A sales representative will contact you shortly.");
   };
 

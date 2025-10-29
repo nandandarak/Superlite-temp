@@ -1,11 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import DataContainmentAnimation from "./DataContainmentAnimation";
+import { useAnalytics } from "@/hooks/use-analytics";
 
 const Hero = () => {
+  const { logButtonClick } = useAnalytics();
+
   const handleRequestDemo = () => {
-    console.log("Demo requested:", { timestamp: new Date().toISOString() });
+    logButtonClick("Request a Demo", "hero");
     alert("Thank you for your interest! A sales representative will contact you shortly.");
+  };
+
+  const handleLearnMore = () => {
+    logButtonClick("Learn More", "hero");
   };
 
   return (
@@ -42,6 +49,7 @@ const Hero = () => {
               size="xl" 
               variant="outline"
               className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:border-primary-foreground"
+              onClick={handleLearnMore}
             >
               Learn More
             </Button>

@@ -1,10 +1,17 @@
 import { Button } from "@/components/ui/button";
 import { Calendar, ArrowRight } from "lucide-react";
+import { useAnalytics } from "@/hooks/use-analytics";
 
 const FinalCTA = () => {
+  const { logButtonClick } = useAnalytics();
+
   const handleScheduleConsultation = () => {
-    console.log("Consultation requested:", { timestamp: new Date().toISOString() });
+    logButtonClick("Schedule Consultation", "final-cta");
     alert("Thank you for your interest! A sales representative will contact you shortly to schedule your private consultation.");
+  };
+
+  const handleDownloadWhitepaper = () => {
+    logButtonClick("Download Whitepaper", "final-cta");
   };
 
   return (
@@ -34,6 +41,7 @@ const FinalCTA = () => {
             size="xl" 
             variant="outline"
             className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:border-primary-foreground"
+            onClick={handleDownloadWhitepaper}
           >
             Download Technical Whitepaper
             <ArrowRight className="ml-2" />
