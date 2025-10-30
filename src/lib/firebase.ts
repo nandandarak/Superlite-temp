@@ -1,5 +1,8 @@
-import { initializeApp } from 'firebase/app';
+import { initializeApp, FirebaseApp } from 'firebase/app';
 import { getAnalytics, Analytics } from 'firebase/analytics';
+
+// Check if Firebase should be enabled
+const isFirebaseEnabled = import.meta.env.VITE_ENABLE_FIREBASE === 'true';
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -11,15 +14,25 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-
-// Initialize Analytics and get a reference to the service
+// Initialize Firebase only if enabled and config is valid
+let app: FirebaseApp | null = null;
 let analytics: Analytics | null = null;
 
-// Only initialize analytics in browser environment
-if (typeof window !== 'undefined') {
-  analytics = getAnalytics(app);
+if (isFirebaseEnabled && firebaseConfig.apiKey) {
+  try {
+    app = initializeApp(firebaseConfig);
+    
+    // Only initialize analytics in browser environment
+    if (typeof window !== 'undefined') {
+      analytics = getAnalytics(app);
+    }
+    
+    console.log('Firebase initialized successfully');
+  } catch (error) {
+    console.warn('Firebase initialization failed:', error);
+  }
+} else {
+  console.log('Firebase is disabled or configuration is missing');
 }
 
 export { analytics };
