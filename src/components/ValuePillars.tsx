@@ -1,47 +1,53 @@
-import { Shield, Zap, Brain } from "lucide-react";
+import { Shield, Zap, Network, WifiOff } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 const pillars = [
   {
     icon: Shield,
-    title: "Security & Privacy",
-    description: "Your data never leaves your system. Complete control, zero external dependencies, full compliance with the strictest regulations.",
+    title: "Private",
+    description: "Your data never leaves your device or infrastructure. Complete privacy and data control with zero external dependencies. Full compliance with the strictest regulations without data exposure.",
     highlight: "100% Data Sovereignty"
   },
   {
-    icon: Zap,
-    title: "Performance & Efficiency",
-    description: "Zero-latency processing with SuperLite architecture. Real-time insights without cloud delays or bandwidth constraints.",
-    highlight: "Sub-millisecond Response"
+    icon: Network,
+    title: "Scalable",
+    description: "Build a fleet of specialized small language models optimized for different use cases. Scale from single devices to enterprise-wide deployments with consistent performance and reliability.",
+    highlight: "Fleet Architecture"
   },
   {
-    icon: Brain,
-    title: "Personalization",
-    description: "Models trained exclusively on your proprietary data. Custom AI that understands your business context and requirements.",
-    highlight: "Your Data, Your Intelligence"
+    icon: Zap,
+    title: "Distributed",
+    description: "Deploy AI intelligence at the edge—on devices, in facilities, across networks. Real-time, adaptive intelligence that works where you need it, when you need it.",
+    highlight: "Edge Computing"
+  },
+  {
+    icon: WifiOff,
+    title: "Offline",
+    description: "Complete functionality without network connectivity. Works offline with full AI capabilities, ensuring reliability and availability regardless of internet connection.",
+    highlight: "Zero Network Dependency"
   }
 ];
 
 const ValuePillars = () => {
   return (
-    <section className="py-24 px-6 bg-accent">
+    <section id="features" className="py-24 px-6 bg-accent">
       <div className="container mx-auto max-w-7xl">
         <div className="text-center mb-16">
-          <h2 className="mb-4">The Three Pillars of SuperLite.AI</h2>
+          <h2 className="mb-4">Our Core Principles</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Enterprise-grade AI that stays where it belongs—on your infrastructure
+            Empowering real-time, adaptive intelligence at the edge through our fleet of small language models
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {pillars.map((pillar, index) => (
             <Card 
               key={index}
-              className="p-8 hover:shadow-xl transition-all duration-300 bg-card border-border hover:border-secondary/50"
+              className="p-8 hover:shadow-xl transition-all duration-300 bg-card border-border hover:border-action/50"
             >
               <div className="mb-6">
-                <div className="w-14 h-14 rounded-lg bg-secondary/10 flex items-center justify-center">
-                  <pillar.icon className="w-7 h-7 text-secondary" />
+                <div className="w-14 h-14 rounded-lg bg-action/10 flex items-center justify-center">
+                  <pillar.icon className="w-7 h-7 text-action" />
                 </div>
               </div>
               
@@ -52,7 +58,7 @@ const ValuePillars = () => {
               </p>
               
               <div className="pt-4 border-t border-border">
-                <span className="text-sm font-semibold text-secondary">
+                <span className="text-sm font-semibold text-action">
                   {pillar.highlight}
                 </span>
               </div>

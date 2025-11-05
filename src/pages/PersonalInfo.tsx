@@ -16,8 +16,8 @@ const PersonalInfo = () => {
   // TODO: Replace with actual user data from authentication system
   const userData = {
     name: "John Smith",
-    email: "john.smith@enterprise.com",
-    accountType: "Enterprise Administrator",
+    email: "john.smith@company.com",
+    accountType: "Business Account",
     memberSince: "January 2024",
   };
 
@@ -25,7 +25,7 @@ const PersonalInfo = () => {
     <AppLayout>
       <div className="container mx-auto px-6 py-8 max-w-4xl">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-foreground mb-2">Personal Information</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Account Information</h1>
           <p className="text-muted-foreground">View your account details and contact information</p>
         </div>
 
@@ -90,7 +90,7 @@ const PersonalInfo = () => {
 
             <div className="bg-muted/50 p-4 rounded-lg">
               <p className="text-sm text-muted-foreground">
-                <strong>Note:</strong> To update your personal information, please contact your account administrator or reach out to our support team at enterprise@superlite.ai
+                <strong>Note:</strong> To update your account information, please contact our support team at help@superlite.ai or call +91-9030503377
               </p>
             </div>
           </CardContent>

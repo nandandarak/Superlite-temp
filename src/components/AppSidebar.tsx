@@ -1,4 +1,4 @@
-import { Home, User, FileText, Settings, LayoutDashboard, Shield, Trash2, ScrollText } from "lucide-react";
+import { Home, User, FileText, LayoutDashboard, Shield, Trash2, ScrollText } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 
 import {
@@ -22,7 +22,6 @@ const menuItems = [
   { title: "Privacy Policy", url: "/privacy", icon: FileText },
   { title: "Terms of Service", url: "/terms-of-service", icon: ScrollText },
   { title: "Delete Account", url: "/delete-account", icon: Trash2 },
-  { title: "Settings", url: "/settings", icon: Settings },
 ];
 
 export function AppSidebar() {

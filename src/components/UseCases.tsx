@@ -1,41 +1,41 @@
 import { Card } from "@/components/ui/card";
-import { Building2, HeartPulse, Factory, Scale } from "lucide-react";
+import { Building2, Factory, Cpu, Server } from "lucide-react";
 
 const useCases = [
   {
     icon: Building2,
-    title: "Financial Services & Compliance",
-    description: "Real-time fraud detection, KYC verification, and regulatory compliance analysis—all within your secure infrastructure. Meet SOC 2, PCI DSS, and regional banking requirements without data exposure.",
-    industries: ["Banking", "Insurance", "FinTech"]
+    title: "Edge Computing & IoT Devices",
+    description: "Deploy specialized small language models directly on IoT devices, sensors, and edge computing infrastructure. Process data locally in real-time without cloud dependencies, ensuring low latency and complete privacy for sensitive operations.",
+    industries: ["IoT", "Edge Computing", "Smart Devices"]
   },
   {
-    icon: HeartPulse,
-    title: "Healthcare Data Analysis",
-    description: "HIPAA-compliant patient data analysis, diagnostic support, and medical imaging interpretation. Protected health information never leaves your environment.",
-    industries: ["Hospitals", "Research", "Telehealth"]
+    icon: Cpu,
+    title: "Offline-First Applications",
+    description: "Build applications that work seamlessly offline with full AI capabilities. Perfect for remote locations, field operations, and environments with unreliable connectivity. Our fleet of models ensures your AI-powered features never depend on network availability.",
+    industries: ["Field Operations", "Remote Work", "Mobile Apps"]
   },
   {
     icon: Factory,
-    title: "Industrial IoT & Manufacturing",
-    description: "Predictive maintenance, quality control, and supply chain optimization with edge AI. Process sensitive operational data locally for instant decision-making.",
-    industries: ["Manufacturing", "Energy", "Logistics"]
+    title: "Industrial Automation & Manufacturing",
+    description: "Integrate AI intelligence directly into manufacturing equipment and industrial systems. Real-time quality control, predictive maintenance, and process optimization—all running on-device without exposing sensitive operational data.",
+    industries: ["Manufacturing", "Automation", "Industrial IoT"]
   },
   {
-    icon: Scale,
-    title: "Legal & Contract Intelligence",
-    description: "Document review, contract analysis, and e-discovery with complete confidentiality. Attorney-client privilege maintained through localized processing.",
-    industries: ["Law Firms", "Corporate Legal", "Government"]
+    icon: Server,
+    title: "Enterprise Fleet Deployment",
+    description: "Deploy a fleet of specialized models across your organization—from mobile devices to servers. Each model optimized for specific tasks and use cases, all maintaining complete privacy and working offline. Scale your AI capabilities without scaling cloud costs.",
+    industries: ["Enterprise", "B2B Software", "SaaS Platforms"]
   }
 ];
 
 const UseCases = () => {
   return (
-    <section className="py-24 px-6 bg-gradient-to-b from-accent to-background">
+    <section id="use-cases" className="py-24 px-6 bg-gradient-to-b from-accent to-background">
       <div className="container mx-auto max-w-7xl">
         <div className="text-center mb-16">
-          <h2 className="mb-4">Enterprise Use Cases</h2>
+          <h2 className="mb-4">B2B Use Cases for Our Fleet</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Proven solutions for the most demanding security and performance requirements
+            Empowering businesses with edge AI that works offline, privately, and at scale
           </p>
         </div>
 
@@ -43,11 +43,11 @@ const UseCases = () => {
           {useCases.map((useCase, index) => (
             <Card 
               key={index}
-              className="p-8 bg-card border-border hover:border-secondary/30 transition-all duration-300 hover:shadow-lg"
+              className="p-8 bg-card border-border hover:border-action/30 transition-all duration-300 hover:shadow-lg"
             >
               <div className="flex items-start gap-4 mb-4">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <useCase.icon className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 rounded-lg bg-action/10 flex items-center justify-center flex-shrink-0">
+                  <useCase.icon className="w-6 h-6 text-action" />
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold text-foreground mb-2">

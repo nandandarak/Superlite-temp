@@ -14,8 +14,14 @@ const Footer = () => {
                 SuperLite<span className="text-action">.AI</span>
               </h3>
             </div>
-            <p className="text-sm leading-relaxed">
-              Enterprise-grade localized AI solutions for the most demanding security and performance requirements.
+            <p className="text-sm leading-relaxed mb-2">
+              Empowering real-time, adaptive intelligence at the edge.
+            </p>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Private. Scalable. Distributed. Offline.
+            </p>
+            <p className="text-xs leading-relaxed text-muted-foreground mt-2">
+              The Edge of AI Possibility
             </p>
           </div>
 
@@ -32,28 +38,30 @@ const Footer = () => {
                   Terms of Service
                 </a>
               </li>
-              <li>
-                <a href="#security" className="hover:text-secondary transition-colors">
-                  Security & Compliance
-                </a>
-              </li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-foreground font-semibold mb-4">Contact</h4>
             <ul className="space-y-2 text-sm">
-              <li>enterprise@superlite.ai</li>
-              <li>+1 (555) 000-0000</li>
-              <li>San Francisco, CA</li>
+              <li>
+                <a href="mailto:help@superlite.ai" className="hover:text-action transition-colors">
+                  help@superlite.ai
+                </a>
+              </li>
+              <li>
+                <a href="tel:+919030503377" className="hover:text-action transition-colors">
+                  +91-9030503377
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="pt-8 border-t border-border text-center text-sm">
           <p>&copy; {currentYear} SuperLite.AI. All rights reserved.</p>
-          <p className="mt-2 text-xs">
-            SuperLite.AI is committed to data privacy, security, and regulatory compliance.
+          <p className="mt-2 text-xs text-muted-foreground">
+            Building a fleet of small language models for B2B use-cases. Making every machine smarter with edge AI.
           </p>
         </div>
       </div>

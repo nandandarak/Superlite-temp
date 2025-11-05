@@ -152,9 +152,12 @@ const TermsOfService = () => {
             </p>
             <div className="bg-muted p-6 rounded-lg">
               <p className="text-foreground font-semibold mb-2">SuperLite.AI Legal Team</p>
-              <p className="text-muted-foreground">Email: legal@superlite.ai</p>
-              <p className="text-muted-foreground">Phone: +1 (555) 000-0000</p>
-              <p className="text-muted-foreground">Address: San Francisco, CA</p>
+              <p className="text-muted-foreground">
+                Email: <a href="mailto:help@superlite.ai" className="text-action hover:underline">help@superlite.ai</a>
+              </p>
+              <p className="text-muted-foreground">
+                Phone: <a href="tel:+919030503377" className="text-action hover:underline">+91-9030503377</a>
+              </p>
             </div>
           </section>
         </div>

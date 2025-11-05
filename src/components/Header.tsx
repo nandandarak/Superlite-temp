@@ -1,13 +1,16 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAnalytics } from "@/hooks/use-analytics";
 import logo from "@/assets/logo.png";
+import ContactDialog from "./ContactDialog";
 
 const Header = () => {
   const { logButtonClick } = useAnalytics();
+  const [contactDialogOpen, setContactDialogOpen] = useState(false);
 
-  const handleRequestDemo = () => {
-    logButtonClick("Request Demo", "header");
-    alert("Thank you for your interest! A sales representative will contact you shortly.");
+  const handleContactUs = () => {
+    logButtonClick("Contact Us", "header");
+    setContactDialogOpen(true);
   };
 
   return (
@@ -28,8 +31,8 @@ const Header = () => {
             <a href="#use-cases" className="text-foreground/80 hover:text-foreground transition-colors">
               Use Cases
             </a>
-            <a href="#security" className="text-foreground/80 hover:text-foreground transition-colors">
-              Security
+            <a href="/privacy" className="text-foreground/80 hover:text-foreground transition-colors">
+              Privacy
             </a>
           </nav>
 
@@ -37,13 +40,14 @@ const Header = () => {
             <Button 
               variant="action" 
               size="default"
-              onClick={handleRequestDemo}
+              onClick={handleContactUs}
             >
-              Request Demo
+              Contact Us
             </Button>
           </div>
         </div>
       </div>
+      <ContactDialog open={contactDialogOpen} onOpenChange={setContactDialogOpen} />
     </header>
   );
 };
