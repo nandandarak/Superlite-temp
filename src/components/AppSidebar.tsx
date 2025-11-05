@@ -1,4 +1,4 @@
-import { Home, User, FileText, LayoutDashboard, Shield, Trash2, ScrollText } from "lucide-react";
+import { Home, FileText, Trash2, ScrollText } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 
 import {
@@ -10,15 +10,11 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarFooter,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { Separator } from "@/components/ui/separator";
 
 const menuItems = [
   { title: "Home", url: "/", icon: Home },
-  { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
-  { title: "Personal Information", url: "/personal-info", icon: User },
   { title: "Privacy Policy", url: "/privacy", icon: FileText },
   { title: "Terms of Service", url: "/terms-of-service", icon: ScrollText },
   { title: "Delete Account", url: "/delete-account", icon: Trash2 },
@@ -55,38 +51,7 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-
-        <Separator className="my-4" />
-
-        <SidebarGroup>
-          <SidebarGroupLabel>Resources</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <a href="#security">
-                    <Shield className="h-4 w-4" />
-                    {open && <span>Security & Compliance</span>}
-                  </a>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
       </SidebarContent>
-
-      <SidebarFooter>
-        <div className="p-4 text-xs text-muted-foreground">
-          {open ? (
-            <div className="space-y-1">
-              <p className="font-medium text-foreground">Enterprise Account</p>
-              <p>john.smith@enterprise.com</p>
-            </div>
-          ) : (
-            <User className="h-4 w-4 mx-auto" />
-          )}
-        </div>
-      </SidebarFooter>
     </Sidebar>
   );
 }

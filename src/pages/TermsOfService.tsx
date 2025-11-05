@@ -1,7 +1,8 @@
 import { Separator } from "@/components/ui/separator";
-import AppLayout from "@/components/AppLayout";
 import { useEffect } from "react";
 import { useAnalytics } from "@/hooks/use-analytics";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 const TermsOfService = () => {
   const { logPageView } = useAnalytics();
@@ -11,12 +12,13 @@ const TermsOfService = () => {
   }, [logPageView]);
 
   return (
-    <AppLayout>
-      <article className="container mx-auto px-6 py-8 max-w-4xl">
+    <div className="min-h-screen">
+      <Header />
+      <article className="container mx-auto px-6 py-8 max-w-4xl pt-24">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-foreground mb-4">Terms of Service</h1>
           <p className="text-muted-foreground">
-            Last Updated: <time>January 15, 2024</time>
+            Last Updated: <time>October 28, 2025</time>
           </p>
         </div>
 
@@ -26,143 +28,119 @@ const TermsOfService = () => {
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4">1. Acceptance of Terms</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              By accessing or using SuperLite.AI's localized AI platform and services, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.
+              By accessing or using SuperLite.AI's services, including our website at <a href="https://www.superlite.ai" className="text-action hover:underline">https://www.superlite.ai</a>, our mobile application (SuperLite.ai), or any other application or service of ours that links to these Terms of Service, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+              These Terms of Service constitute a legally binding agreement between you and Superlite.AI. Please read these terms carefully before using our services.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">2. User Responsibilities</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">2. Description of Service</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              As a user of SuperLite.AI, you are responsible for maintaining the security of your account credentials and for all activities that occur under your account.
+              SuperLite.AI provides a fleet of small language models designed for B2B use-cases. Our services include edge AI solutions that enable real-time, adaptive intelligence at the edge. Our first product, SuperLite Mobile Assistant, demonstrates how modern AI assistants can run entirely on-device with complete privacy, zero subscription costs, and full offline functionality.
             </p>
-            <div className="bg-muted p-6 rounded-lg mb-4">
-              <p className="text-foreground font-semibold mb-3">You agree to:</p>
-              <ol className="list-decimal list-inside space-y-2 text-muted-foreground">
-                <li>Provide accurate and complete information during registration</li>
-                <li>Maintain the security of your account credentials</li>
-                <li>Notify us immediately of any unauthorized access</li>
-                <li>Use the service in compliance with all applicable laws and regulations</li>
-                <li>Not attempt to circumvent security measures or access restricted areas</li>
-              </ol>
-            </div>
             <p className="text-muted-foreground leading-relaxed">
-              Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+              Our services are designed for local processing. All data and content you create, submit, or upload within our applications is processed exclusively on your device. We do not collect, store, or transmit this content to our servers. Content will only leave your device if you use an optional, explicit feature (such as sharing, exporting, or cloud backup) that you voluntarily initiate.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">3. Service Description</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">3. User Responsibilities</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              SuperLite.AI provides on-premise AI infrastructure designed for enterprise clients who require complete data sovereignty and localized processing capabilities.
+              As a user of SuperLite.AI, you are responsible for:
             </p>
-            <p className="text-muted-foreground leading-relaxed">
-              Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
-            </p>
+            <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-4 ml-4">
+              <li>Providing accurate and complete information when required</li>
+              <li>Maintaining the security of your device and any credentials</li>
+              <li>Using the service in compliance with all applicable laws and regulations</li>
+              <li>Not attempting to circumvent security measures or access restricted areas</li>
+              <li>Not using the service for any illegal or unauthorized purpose</li>
+              <li>Respecting intellectual property rights and not infringing on the rights of others</li>
+            </ul>
           </section>
 
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4">4. Intellectual Property Rights</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              All intellectual property rights in SuperLite.AI's platform, including software, documentation, and materials, remain the exclusive property of SuperLite.AI.
+              All intellectual property rights in SuperLite.AI's platform, including software, documentation, materials, trademarks, logos, and content, remain the exclusive property of Superlite.AI. You may not copy, modify, distribute, sell, or lease any part of our services or included software, nor may you reverse engineer or attempt to extract the source code of that software.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.
+              You retain all rights to your data and content. By using our services, you grant us a limited license to use such content solely for the purpose of providing and improving our services.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4">5. Data Ownership and Privacy</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              You retain all rights to your data processed through SuperLite.AI. Our localized infrastructure ensures that your data remains on your premises and under your complete control.
+              You retain all rights to your data processed through SuperLite.AI. Our services are designed for local processing, ensuring that your data remains on your device and under your complete control. We do not collect, store, or transmit your content to our servers unless you explicitly choose to use optional features that require data transmission.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.
+              For more information about how we handle your personal information, please review our <a href="/privacy" className="text-action hover:underline">Privacy Policy</a>.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">6. Service Level Agreement (SLA)</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">6. Limitation of Liability</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              SuperLite.AI commits to maintaining service availability and performance standards as outlined in your enterprise agreement.
+              To the maximum extent permitted by law, SuperLite.AI shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from your use of our services.
             </p>
-            <div className="bg-muted p-6 rounded-lg mb-4">
-              <p className="text-foreground font-semibold mb-3">SLA Commitments:</p>
-              <ol className="list-decimal list-inside space-y-2 text-muted-foreground">
-                <li>99.9% uptime guarantee for on-premise infrastructure</li>
-                <li>24/7 enterprise support availability</li>
-                <li>Response time commitments based on severity levels</li>
-                <li>Regular maintenance windows with advance notice</li>
-              </ol>
-            </div>
             <p className="text-muted-foreground leading-relaxed">
-              Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae.
+              Our services are provided "as is" and "as available" without warranties of any kind, either express or implied, including but not limited to implied warranties of merchantability, fitness for a particular purpose, or non-infringement.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">7. Limitation of Liability</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">7. Termination</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              To the maximum extent permitted by law, SuperLite.AI shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the service.
+              You may stop using our services at any time. We may terminate or suspend your access to our services immediately, without prior notice or liability, for any reason, including without limitation if you breach these Terms of Service.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
+              Upon termination, your right to use the services will cease immediately. All provisions of these Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity, and limitations of liability.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">8. Termination</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">8. Modifications to Terms</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Either party may terminate the service agreement with written notice as specified in your enterprise contract. Upon termination, you retain all rights to your data.
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.
+              SuperLite.AI reserves the right to modify these Terms of Service at any time. We will notify users of material changes by updating the "Last Updated" date at the top of this page. Your continued use of our services after such modifications constitutes your acceptance of the modified terms.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.
+              We encourage you to review these Terms of Service periodically to stay informed about our terms.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">9. Modifications to Terms</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">9. Governing Law</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              SuperLite.AI reserves the right to modify these Terms of Service. We will notify enterprise clients of material changes at least 30 days in advance.
+              These Terms of Service shall be governed by and construed in accordance with the laws of India, without regard to its conflict of law provisions.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error.
+              Any disputes arising out of or relating to these Terms of Service or our services shall be subject to the exclusive jurisdiction of the courts located in Bangalore, Karnataka, India.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">10. Governing Law</h2>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              These Terms of Service shall be governed by and construed in accordance with the laws of the jurisdiction specified in your enterprise agreement.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">11. Contact Information</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">10. Contact Information</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               If you have any questions or concerns about these Terms of Service, please contact us:
             </p>
-            <div className="bg-muted p-6 rounded-lg">
-              <p className="text-foreground font-semibold mb-2">SuperLite.AI Legal Team</p>
-              <p className="text-muted-foreground">
-                Email: <a href="mailto:help@superlite.ai" className="text-action hover:underline">help@superlite.ai</a>
+            <div className="space-y-3">
+              <p className="text-foreground">
+                <strong>Email:</strong> <a href="mailto:help@superlite.ai" className="text-action hover:underline ml-2">help@superlite.ai</a>
               </p>
-              <p className="text-muted-foreground">
-                Phone: <a href="tel:+919030503377" className="text-action hover:underline">+91-9030503377</a>
+              <p className="text-foreground">
+                <strong>Phone:</strong> <a href="tel:+919030503377" className="text-action hover:underline ml-2">+91-9030503377</a>
+              </p>
+              <p className="text-foreground">
+                <strong>Address:</strong> <span className="text-muted-foreground ml-2">SuperLite.AI, Rachenahalli, Bangalore, Karnataka 560077, India</span>
               </p>
             </div>
           </section>
         </div>
       </article>
-    </AppLayout>
+      <Footer />
+    </div>
   );
 };
 
