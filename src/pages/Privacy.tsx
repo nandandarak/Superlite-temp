@@ -365,14 +365,87 @@ const Privacy = () => {
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4">12. Do United States Residents Have Specific Privacy Rights?</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              <strong>In Short:</strong> <em>If you are a resident of California, Colorado, Connecticut, Delaware, Florida, Indiana, Iowa, Montana, Oregon, Tennessee, Texas, Utah, or Virginia, you may have specific rights regarding access to and deletion of your personal information.</em>
+              <strong>In Short:</strong> <em>If you are a resident of California, Colorado, Connecticut, Delaware, Florida, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Rhode Island, Tennessee, Texas, Utah, or Virginia, you may have the right to request access to and receive details about the personal information we maintain about you and how we have processed it, correct inaccuracies, get a copy of, or delete your personal information. You may also have the right to withdraw your consent to our processing of your personal information. These rights may be limited in some circumstances by applicable law. More information is provided below.</em>
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               <strong>What categories of personal information do we collect?</strong>
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              We have collected the following categories of personal information in the past twelve (12) months:
+            The table below shows the categories of personal information we have collected in the past twelve (12) months. The table includes illustrative examples of each category and does not reflect the personal information we collect from you. For a comprehensive inventory of all personal information we process, please refer to the section 'WHAT INFORMATION DO WE COLLECT?'
             </p>
+            <div className="overflow-x-auto mb-4">
+              <table className="min-w-full border-collapse border border-muted">
+                <thead>
+                  <tr className="bg-muted">
+                    <th className="border border-muted p-3 text-left text-foreground font-semibold">Category</th>
+                    <th className="border border-muted p-3 text-left text-foreground font-semibold">Examples</th>
+                    <th className="border border-muted p-3 text-left text-foreground font-semibold">Collected</th>
+                  </tr>
+                </thead>
+                <tbody className="text-muted-foreground">
+                  <tr>
+                    <td className="border border-muted p-3"><strong>A. Identifiers</strong></td>
+                    <td className="border border-muted p-3">Contact details, such as real name, email address, and account name</td>
+                    <td className="border border-muted p-3">Yes</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-muted p-3"><strong>B. Personal information categories listed in the California Customer Records statute</strong></td>
+                    <td className="border border-muted p-3">Name</td>
+                    <td className="border border-muted p-3">Yes</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-muted p-3"><strong>C. Protected classification characteristics under California or federal law</strong></td>
+                    <td className="border border-muted p-3">Gender, age, date of birth, race and ethnicity, national origin, marital status, and other demographic data</td>
+                    <td className="border border-muted p-3">No</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-muted p-3"><strong>D. Commercial information</strong></td>
+                    <td className="border border-muted p-3">Transaction information, purchase history, financial details, and payment information</td>
+                    <td className="border border-muted p-3">No</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-muted p-3"><strong>E. Biometric information</strong></td>
+                    <td className="border border-muted p-3">Fingerprints and voiceprints</td>
+                    <td className="border border-muted p-3">No</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-muted p-3"><strong>F. Internet or other similar network activity</strong></td>
+                    <td className="border border-muted p-3">Browsing history, search history, online behavior, interest data, and interactions with our and other websites, applications, systems, and advertisements</td>
+                    <td className="border border-muted p-3">No</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-muted p-3"><strong>G. Geolocation data</strong></td>
+                    <td className="border border-muted p-3">Device location</td>
+                    <td className="border border-muted p-3">Yes</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-muted p-3"><strong>H. Audio, electronic, visual, thermal, olfactory, or similar information</strong></td>
+                    <td className="border border-muted p-3">Images and audio, video or call recordings created in connection with our business activities</td>
+                    <td className="border border-muted p-3">No</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-muted p-3"><strong>I. Professional or employment-related information</strong></td>
+                    <td className="border border-muted p-3">Business contact details in order to provide you our Services at a business level or job title, work history, and professional qualifications if you apply for a job with us</td>
+                    <td className="border border-muted p-3">No</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-muted p-3"><strong>J. Education Information</strong></td>
+                    <td className="border border-muted p-3">Student records and directory information</td>
+                    <td className="border border-muted p-3">No</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-muted p-3"><strong>K. Inferences drawn from other personal information</strong></td>
+                    <td className="border border-muted p-3">Inferences drawn from any of the collected personal information listed above to create a profile or summary about, for example, an individual's preferences and characteristics</td>
+                    <td className="border border-muted p-3">No</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-muted p-3"><strong>L. Sensitive personal Information</strong></td>
+                    <td className="border border-muted p-3"></td>
+                    <td className="border border-muted p-3">No</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <p className="text-muted-foreground leading-relaxed mb-4">
               We may also collect other personal information outside of these categories through instances where you interact with us in person, online, or by phone or mail in the context of:
             </p>
@@ -381,6 +454,12 @@ const Privacy = () => {
               <li>Participation in customer surveys or contests; and</li>
               <li>Facilitation in the delivery of our Services and to respond to your inquiries.</li>
             </ul>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>Sources of Personal Information</strong>
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Learn more about the sources of personal information we collect in 'WHAT INFORMATION DO WE COLLECT?'
+            </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               <strong>How do we use and share your personal information?</strong>
             </p>
@@ -409,62 +488,64 @@ const Privacy = () => {
               <strong>Your rights with respect to your personal data</strong>
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Right to request deletion of the data — Request to delete
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              You can ask for the deletion of your personal information. If you ask us to delete your personal information, we will respect your request and delete your personal information, subject to certain exceptions provided by law, such as (but not limited to) the exercise by another consumer of his or her right to free speech, our compliance requirements resulting from a legal obligation, or any processing that may be required to protect against illegal activities.
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Right to be informed — Request to know
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Depending on the circumstances, you have a right to know:
+              You have rights under certain US state data protection laws. However, these rights are not absolute, and in certain cases, we may decline your request as permitted by law. These rights include:
             </p>
             <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-4">
-              <li>whether we collect and use your personal information;</li>
-              <li>the categories of personal information that we collect;</li>
-              <li>the purposes for which the collected personal information is used;</li>
-              <li>whether we sell or share personal information to third parties;</li>
-              <li>the categories of personal information that we sold, shared, or disclosed for a business purpose;</li>
-              <li>the categories of third parties to whom the personal information was sold, shared, or disclosed for a business purpose;</li>
-              <li>the business or commercial purpose for collecting, selling, or sharing personal information; and</li>
-              <li>the specific pieces of personal information we collected about you.</li>
+              <li>Right to know whether or not we are processing your personal data</li>
+              <li>Right to access your personal data</li>
+              <li>Right to correct inaccuracies in your personal data</li>
+              <li>Right to request the deletion of your personal data</li>
+              <li>Right to obtain a copy of the personal data you previously shared with us</li>
+              <li>Right to non-discrimination for exercising your rights</li>
+              <li>Right to opt out of the processing of your personal data if it is used for targeted advertising (or sharing as defined under California's privacy law), the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects ('profiling')</li>
             </ul>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              In accordance with applicable law, we are not obligated to provide or delete consumer information that is de-identified in response to a consumer request or to re-identify individual data to verify a consumer request.
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Right to Non-Discrimination for the Exercise of a Consumer's Privacy Rights
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              We will not discriminate against you if you exercise your privacy rights.
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Right to Limit Use and Disclosure of Sensitive Personal Information
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              We do not process consumer's sensitive personal information.
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Verification process
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Upon receiving your request, we will need to verify your identity to determine you are the same person about whom we have the information in our system. These verification efforts require us to ask you to provide information so that we can match it with information you have previously provided us. For instance, depending on the type of request you submit, we may ask you to provide certain information so that we can match the information you provide with the information we already have on file, or we may contact you through a communication method (e.g., phone or email) that you have previously provided to us. We may also use other verification methods as the circumstances dictate.
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              We will only use personal information provided in your request to verify your identity or authority to make the request. To the extent possible, we will avoid requesting additional information from you for the purposes of verification. However, if we cannot verify your identity from the information already maintained by us, we may request that you provide additional information for the purpose of verifying your identity and for security or fraud-prevention purposes. We will delete such additionally provided information as soon as we finish verifying you.
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Other privacy rights
+              Depending upon the state where you live, you may also have the following rights:
             </p>
             <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-4">
-              <li>You may object to the processing of your personal information.</li>
-              <li>You may request correction of your personal data if it is incorrect or no longer relevant, or ask to restrict the processing of the information.</li>
-              <li>You can designate an authorized agent to make a request under the CCPA on your behalf. We may deny a request from an authorized agent that does not submit proof that they have been validly authorized to act on your behalf in accordance with the CCPA.</li>
-              <li>You may request to opt out from future selling or sharing of your personal information to third parties. Upon receiving an opt-out request, we will act upon the request as soon as feasibly possible, but no later than fifteen (15) days from the date of the request submission.</li>
+              <li>Right to access the categories of personal data being processed (as permitted by applicable law, including the privacy law in Minnesota)</li>
+              <li>Right to obtain a list of the categories of third parties to which we have disclosed personal data (as permitted by applicable law, including the privacy law in California, Delaware, and Maryland)</li>
+              <li>Right to obtain a list of specific third parties to which we have disclosed personal data (as permitted by applicable law, including the privacy law in Minnesota and Oregon)</li>
+              <li>Right to obtain a list of third parties to which we have sold personal data (as permitted by applicable law, including the privacy law in Connecticut)</li>
+              <li>Right to review, understand, question, and depending on where you live, correct how personal data has been profiled (as permitted by applicable law, including the privacy law in Connecticut and Minnesota)</li>
+              <li>Right to limit use and disclosure of sensitive personal data (as permitted by applicable law, including the privacy law in California)</li>
+              <li>Right to opt out of the collection of sensitive data and personal data collected through the operation of a voice or facial recognition feature (as permitted by applicable law, including the privacy law in Florida)</li>
             </ul>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              To exercise these rights, you can contact us by email at help@superlite.ai, or by referring to the contact details at the bottom of this document. If you have a complaint about how we handle your data, we would like to hear from you.
+              <strong>How to Exercise Your Rights</strong>
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              To exercise these rights, you can contact us by visiting our mobile application, by emailing us at <a href="mailto:help@superlite.ai" className="text-action hover:underline">help@superlite.ai</a>, or by referring to the contact details at the bottom of this document.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              We will honour your opt-out preferences if you enact the Global Privacy Control (GPC) opt-out signal on your browser.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Under certain US state data protection laws, you can designate an authorised agent to make a request on your behalf. We may deny a request from an authorised agent that does not submit proof that they have been validly authorised to act on your behalf in accordance with applicable laws.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>Request Verification</strong>
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Upon receiving your request, we will need to verify your identity to determine you are the same person about whom we have the information in our system. We will only use personal information provided in your request to verify your identity or authority to make the request. However, if we cannot verify your identity from the information already maintained by us, we may request that you provide additional information for the purposes of verifying your identity and for security or fraud-prevention purposes.
+            </p>
+
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>Appeals</strong>
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Under certain US state data protection laws, if we decline to take action regarding your request, you may appeal our decision by emailing us at help@superlite.ai. We will inform you in writing of any action taken or not taken in response to the appeal, including a written explanation of the reasons for the decisions. If your appeal is denied, you may submit a complaint to your state attorney general.
+            </p>
+            
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              If you submit the request through an authorised agent, we may need to collect additional information to verify your identity before processing your request and the agent will need to provide a written and signed permission from you to submit such request on your behalf.
+            </p>
+
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>California 'Shine The Light' Law</strong>
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              California Civil Code Section 1798.83, also known as the 'Shine The Light' law, permits our users who are California residents to request and obtain from us, once a year and free of charge, information about categories of personal information (if any) we disclosed to third parties for direct marketing purposes and the names and addresses of all third parties with which we shared personal information in the immediately preceding calendar year. If you are a California resident and would like to make such a request, please submit your request in writing to us by using the contact details provided in the section 'HOW CAN YOU CONTACT US ABOUT THIS NOTICE?'  
             </p>
           </section>
 
@@ -483,10 +564,13 @@ const Privacy = () => {
               If you believe we are infringing on your data protection rights, you may file a complaint with a supervisory authority responsible for data protection in the country where you reside.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              <strong>South Africa</strong>
+              <strong>Republic of South Africa</strong>
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               At any time, you have the right to request access to the personal information we hold about you, request that we correct, transfer, or delete such personal information. You can do so by contacting us using the contact details provided in the section "HOW CAN YOU CONTACT US ABOUT THIS NOTICE?" below.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+            If you are unsatisfied with the manner in which we address any complaint with regard to our processing of personal information, you can contact the office of the regulator, the details of which are:
             </p>
           </section>
 
@@ -531,7 +615,7 @@ const Privacy = () => {
               Based on the applicable laws of your country or state of residence in the India/US, you may have the right to request access to the personal information we collect from you, details about how we have processed it, correct inaccuracies, or delete your personal information. You may also have the right to withdraw your consent to our processing of your personal information. These rights may be limited in some circumstances by applicable law.
             </p>
             <p className="text-muted-foreground leading-relaxed mt-4">
-              To request to review, update, or delete your personal information, please visit <a href="http://www.superlite.ai/personal-information" className="text-action hover:underline">www.superlite.ai/personal-information</a>.
+              To request to review, update, or delete your personal information, please visit our mobile application.
             </p>
           </section>
         </div>
