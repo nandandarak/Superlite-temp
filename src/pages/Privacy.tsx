@@ -98,18 +98,47 @@ const Privacy = () => {
             <p className="text-muted-foreground leading-relaxed mb-4">
               We do not process sensitive information.
             </p>
+            <h3 className="text-xl font-semibold text-foreground mb-3 mt-6">Social Media Login Data</h3>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              We may provide you with the option to register with us using your existing social media account details, like your Facebook, X, or other social media account. If you choose to register in this way, we will collect certain profile information about you from the social media provider, as described in the section called 'HOW DO WE HANDLE YOUR SOCIAL LOGINS?' below.
+            </p>
+            <h3 className="text-xl font-semibold text-foreground mb-3 mt-6">Application Data</h3>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              If you use our application(s), we also may collect the following information if you choose to provide us with access or permission:
+            </p>
+            <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-4">
+              <li><strong>Mobile Device Data.</strong> We automatically collect device information (such as your mobile device ID, model, and manufacturer), operating system, version information and system configuration information, device and application identification numbers, browser type and version, hardware model Internet service provider and/or mobile carrier, and Internet Protocol (IP) address (or proxy server). If you are using our application(s), we may also collect information about the phone network associated with your mobile device, your mobile device's operating system or platform, the type of mobile device you use, your mobile device's unique device ID, and information about the features of our application(s) you accessed.</li>
+            </ul>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              This information is primarily needed to maintain the security and operation of our application(s), for troubleshooting, and for our internal analytics and reporting purposes.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              All personal information that you provide to us must be true, complete, and accurate, and you must notify us of any changes to such personal information.
+            </p>
             <h3 className="text-xl font-semibold text-foreground mb-3 mt-6">Information automatically collected</h3>
             <p className="text-muted-foreground leading-relaxed mb-4">
               <strong>In Short:</strong> <em>Some information — such as your Internet Protocol (IP) address and/or browser and device characteristics — is collected automatically when you visit our Services.</em>
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              We automatically collect certain information when you visit, use, or navigate the Services. This information does not reveal your specific identity (like your name or contact information) but may include device and usage information, such as your IP address, browser and device characteristics, operating system, language preferences, referring URLs, device name, country, location, information about how and when you use our Services, and other technical information.
+              We automatically collect certain information when you visit, use, or navigate the Services. This information does not reveal your specific identity (like your name or contact information) but may include device and usage information, such as your IP address, browser and device characteristics, operating system, language preferences, referring URLs, device name, country, location, information about how and when you use our Services, and other technical information. This information is primarily needed to maintain the security and operation of our Services, and for our internal analytics and reporting purposes.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              This information is primarily needed to maintain the security and operation of our Services, and for our internal analytics and reporting purposes.
+              The information we collect includes:
             </p>
-            <p className="text-muted-foreground leading-relaxed mt-4">
-              <strong>All personal information that you provide to us must be true, complete, and accurate, and you must notify us of any changes to such personal information.</strong>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>Log and Usage Data.</strong> Log and usage data is service-related, diagnostic, usage, and performance information our servers automatically collect when you access or use our Services and which we record in log files. Depending on how you interact with us, this log data may include your IP address, device information, browser type, and settings and information about your activity in the Services (such as the date/time stamps associated with your usage, pages and files viewed, searches, and other actions you take such as which features you use), device event information (such as system activity, error reports (sometimes called 'crash dumps'), and hardware settings).
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>Device Data.</strong> We collect device data such as information about your computer, phone, tablet, or other device you use to access the Services. Depending on the device used, this device data may include information such as your IP address (or proxy server), device and application identification numbers, location, browser type, hardware model, Internet service provider and/or mobile carrier, operating system, and system configuration information.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>Location Data.</strong> We collect location data such as information about your device's location, which can be either precise or imprecise. How much information we collect depends on the type and settings of the device you use to access the Services. For example, we may use GPS and other technologies to collect geolocation data that tells us your current location (based on your IP address). You can opt out of allowing us to collect this information either by refusing access to the information or by disabling your Location setting on your device. However, if you choose to opt out, you may not be able to use certain aspects of the Services.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>Google API</strong>
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Our use of information received from Google APIs will adhere to Google API Services User Data Policy, including the Limited Use requirements.
             </p>
           </section>
 
@@ -155,11 +184,34 @@ const Privacy = () => {
             </p>
             <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-4">
               <li><strong>Consent.</strong> We may process your information if you have given us permission (i.e., consent) to use your personal information for a specific purpose. You can withdraw your consent at any time.</li>
-              <li><strong>Performance of a Contract.</strong> We may process your personal information when we believe it is necessary to fulfill our contractual obligations to you, including providing our Services or at your request prior to entering into a contract with you.</li>
-              <li><strong>Legitimate Interests.</strong> We may process your information when we believe it is reasonably necessary to achieve our legitimate business interests, and those interests do not outweigh your interests and fundamental rights and freedoms.</li>
               <li><strong>Legal Obligations.</strong> We may process your information where we believe it is necessary for compliance with our legal obligations, such as to cooperate with a law enforcement body or regulatory agency, exercise or defend our legal rights, or disclose your information as evidence in litigation in which we are involved.</li>
               <li><strong>Vital Interests.</strong> We may process your information where we believe it is necessary to protect your vital interests or the vital interests of a third party, such as situations involving potential threats to the safety of any person.</li>
             </ul>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              If you are located in Canada, this section applies to you.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              We may process your information if you have given us specific permission (i.e. express consent) to use your personal information for a specific purpose, or in situations where your permission can be inferred (i.e. implied consent). You can withdraw your consent at any time.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              In some exceptional cases, we may be legally permitted under applicable law to process your information without your consent, including, for example:
+            </p>
+            <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-4">
+              <li>If collection is clearly in the interests of an individual and consent cannot be obtained in a timely way</li>
+              <li>For investigations and fraud detection and prevention</li>
+              <li>For business transactions provided certain conditions are met</li>
+              <li>If it is contained in a witness statement and the collection is necessary to assess, process, or settle an insurance claim</li>
+              <li>For identifying injured, ill, or deceased persons and communicating with next of kin</li>
+              <li>If we have reasonable grounds to believe an individual has been, is, or may be victim of financial abuse</li>
+              <li>If it is reasonable to expect collection and use with consent would compromise the availability or the accuracy of the information and the collection is reasonable for purposes related to investigating a breach of an agreement or a contravention of the laws of Canada or a province</li>
+              <li>If disclosure is required to comply with a subpoena, warrant, court order, or rules of the court relating to the production of records</li>
+              <li>If it was produced by an individual in the course of their employment, business, or profession and the collection is consistent with the purposes for which the information was produced</li>
+              <li>If the collection is solely for journalistic, artistic, or literary purposes</li>
+              <li>If the information is publicly available and is specified by the regulations</li>
+            </ul>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              We may disclose de-identified information for approved research or statistics projects, subject to ethics oversight and confidentiality commitments.
+            </p>
           </section>
 
           <section>
@@ -181,17 +233,48 @@ const Privacy = () => {
               <strong>In Short:</strong> <em>We may use cookies and other tracking technologies to collect and store your information.</em>
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              We may use cookies and similar tracking technologies (like web beacons and pixels) to access or store information. Specific information about how we use such technologies and how you can refuse certain cookies is set out in our Cookie Notice.
+              We may use cookies and similar tracking technologies (like web beacons and pixels) to gather information when you interact with our Services. Some online tracking technologies help us maintain the security of our Services and your account, prevent crashes, fix bugs, save your preferences, and assist with basic site functions.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              We also permit third parties and service providers to use online tracking technologies on our Services for analytics and advertising, including to help manage and display advertisements, to tailor advertisements to your interests, or to send abandoned shopping cart reminders (depending on your communication preferences). The third parties and service providers use their technology to provide advertising about products and services tailored to your interests which may appear either on our Services or on other websites.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              To the extent these online tracking technologies are deemed to be a 'sale'/'sharing' (which includes targeted advertising, as defined under the applicable laws) under applicable US state laws, you can opt out of these online tracking technologies by submitting a request as described below under section 'DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?'
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Specific information about how we use such technologies and how you can refuse certain cookies is set out in our Cookie Notice.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>Firebase Analytics</strong>
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              We may share your information with Firebase Analytics to track and analyse the use of the Services. To opt out of being tracked by Firebase Analytics across the Services, visit <a href="https://tools.google.com/dlpage/gaoptout" className="text-action hover:underline" target="_blank" rel="noopener noreferrer">https://tools.google.com/dlpage/gaoptout</a>. For more information on the privacy practices of Google, please visit the <a href="https://policies.google.com/privacy" className="text-action hover:underline" target="_blank" rel="noopener noreferrer">Google Privacy & Terms page</a>.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4">6. Do We Offer Artificial Intelligence-Based Products?</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              <strong>In Short:</strong> <em>We may use AI and machine learning technologies in connection with some of our products and services.</em>
+              <strong>In Short:</strong> <em>We offer products, features, or tools powered by artificial intelligence, machine learning, or similar technologies.</em>
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Some of our Services may use artificial intelligence and machine learning technologies. For example, we may use such technologies to provide personalized content, improve our Services, or analyze user behavior. When we use AI technologies, we process your information in accordance with this Privacy Notice and applicable laws.
+              As part of our Services, we offer products, features, or tools powered by artificial intelligence, machine learning, or similar technologies (collectively, 'AI Products'). These tools are designed to enhance your experience and provide you with innovative solutions. The terms in this Privacy Notice govern your use of the AI Products within our Services.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>Our AI Products</strong>
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Our AI Products are designed for the following functions:
+            </p>
+            <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-4">
+              <li>Offline AI Assistant</li>
+            </ul>
+
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>How We Process Your Data Using AI</strong>
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+            All personal information processed using our AI Products is handled in line with our Privacy Notice and our agreement with third parties. This ensures high security and safeguards your personal information throughout the process, giving you peace of mind about your data's safety.
             </p>
           </section>
 
@@ -234,7 +317,7 @@ const Privacy = () => {
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4">10. What Are Your Privacy Rights?</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              <strong>In Short:</strong> <em>In some regions, such as the European Economic Area (EEA), United Kingdom (UK), and Canada, you have rights that allow you greater access to and control over your personal information. You may review, change, or terminate your account at any time.</em>
+              <strong>In Short:</strong> <em>Depending on your state of residence in the US or in some regions, such as the European Economic Area (EEA), United Kingdom (UK), and Canada, you have rights that allow you greater access to and control over your personal information. You may review, change, or terminate your account at any time.</em>
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               In some regions (like the EEA, UK, and Canada), you have certain rights under applicable data protection laws. These may include the right (i) to request access and obtain a copy of your personal information, (ii) to request rectification or erasure; (iii) to restrict the processing of your personal information; and (iv) if applicable, to data portability. In certain circumstances, you may also have the right to object to the processing of your personal information. You can make such a request by contacting us by using the contact details provided in the section "HOW CAN YOU CONTACT US ABOUT THIS NOTICE?" below.
