@@ -52,7 +52,7 @@ const Privacy = () => {
               <li><strong>In what situations and with which parties do we share personal information?</strong> We may share information in specific situations and with specific third parties.</li>
               <li><strong>How do we keep your information safe?</strong> We have adequate organizational and technical processes and procedures in place to protect your personal information. However, no electronic transmission over the internet or information storage technology can be guaranteed to be 100% secure, so we cannot promise or guarantee that hackers, cybercriminals, or other unauthorized third parties will not be able to defeat our security and improperly collect, access, steal, or modify your information.</li>
               <li><strong>What are your rights?</strong> Depending on where you are located geographically, the applicable privacy law may mean you have certain rights regarding your personal information.</li>
-              <li><strong>How do you exercise your rights?</strong> The easiest way to exercise your rights is by visiting <a href="http://www.superlite.ai/personal-information" className="text-action hover:underline">www.superlite.ai/personal-information</a>, or by contacting us. We will consider and act upon any request in accordance with applicable data protection laws.</li>
+              <li><strong>How do you exercise your rights?</strong> The easiest way to exercise your rights is by contacting us. We will consider and act upon any request in accordance with applicable data protection laws.</li>
             </ul>
             <p className="text-muted-foreground leading-relaxed">
               Want to learn more about what we do with any information we collect? Review the Privacy Notice in full.
@@ -172,9 +172,6 @@ const Privacy = () => {
             </p>
             <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-4">
               <li><strong>Business Transfers.</strong> We may share or transfer your information in connection with, or during negotiations of, any merger, sale of company assets, financing, or acquisition of all or a portion of our business to another company.</li>
-              <li><strong>Affiliates.</strong> We may share your information with our affiliates, in which case we will require those affiliates to honor this Privacy Notice. Affiliates include our parent company and any subsidiaries, joint venture partners, or other companies that we control or that are under common control with us.</li>
-              <li><strong>Business Partners.</strong> We may share your information with our business partners to offer you certain products, services, or promotions.</li>
-              <li><strong>Other Users.</strong> When you share personal information or otherwise interact with public areas of the Services, such personal information may be viewed by all users and may be publicly made available outside the Services in perpetuity.</li>
             </ul>
           </section>
 
