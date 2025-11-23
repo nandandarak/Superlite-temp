@@ -558,20 +558,49 @@ const Privacy = () => {
               <strong>Australia and New Zealand</strong>
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              We collect and process your personal information under the obligations and conditions set by Australia's Privacy Act 1988 and New Zealand's Privacy Act 2020 (Privacy Principles).
+              We collect and process your personal information under the obligations and conditions set by Australia's Privacy Act 1988 and New Zealand's Privacy Act 2020 (Privacy Act).
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              If you believe we are infringing on your data protection rights, you may file a complaint with a supervisory authority responsible for data protection in the country where you reside.
+              This Privacy Notice satisfies the notice requirements defined in both Privacy Acts, in particular: what personal information we collect from you, from which sources, for which purposes, and other recipients of your personal information.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              If you do not wish to provide the personal information necessary to fulfil their applicable purpose, it may affect our ability to provide our services, in particular:
+            </p>
+            <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-4">
+              <li>offer you the products or services that you want</li>
+              <li>respond to or help with your requests</li>
+              <li>manage your account with us</li>
+              <li>confirm your identity and protect your account</li>
+            </ul>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              At any time, you have the right to request access to or correction of your personal information. You can make such a request by contacting us by using the contact details provided in the section 'HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?'
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              If you believe we are unlawfully processing your personal information, you have the right to submit a complaint about a breach of the Australian Privacy Principles to the <a href="https://www.oaic.gov.au/privacy/privacy-complaints/lodge-a-privacy-complaint-with-us" className="text-action hover:underline" target="_blank" rel="noopener noreferrer">Office of the Australian Information Commissioner</a> and a breach of New Zealand's Privacy Principles to the <a href="https://www.privacy.org.nz/your-rights/making-a-complaint-to-the-privacy-commissioner/" className="text-action hover:underline" target="_blank" rel="noopener noreferrer">Office of New Zealand Privacy Commissioner</a>.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               <strong>Republic of South Africa</strong>
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              At any time, you have the right to request access to the personal information we hold about you, request that we correct, transfer, or delete such personal information. You can do so by contacting us using the contact details provided in the section "HOW CAN YOU CONTACT US ABOUT THIS NOTICE?" below.
+              At any time, you have the right to request access to or correction of your personal information. You can make such a request by contacting us by using the contact details provided in the section 'HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?'
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-            If you are unsatisfied with the manner in which we address any complaint with regard to our processing of personal information, you can contact the office of the regulator, the details of which are:
+              If you are unsatisfied with the manner in which we address any complaint with regard to our processing of personal information, you can contact the office of the regulator, the details of which are:
             </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>The Information Regulator (South Africa)</strong>
+            </p>
+            <div className="space-y-2 text-muted-foreground mb-4">
+              <p>
+                <a href="https://inforegulator.org.za/" className="text-action hover:underline" target="_blank" rel="noopener noreferrer">The Information Regulator(South Africa)</a>
+              </p>
+              <p>
+                General enquiries: <a href="mailto:enquiries@inforegulator.org.za" className="text-action hover:underline">enquiries@inforegulator.org.za</a>
+              </p>
+              <p>
+                Complaints (complete POPIA/PAIA form 5): <a href="mailto:PAIAComplaints@inforegulator.org.za" className="text-action hover:underline">PAIAComplaints@inforegulator.org.za</a> & <a href="mailto:POPIAComplaints@inforegulator.org.za" className="text-action hover:underline">POPIAComplaints@inforegulator.org.za</a>
+              </p>
+            </div>
           </section>
 
           <section>
