@@ -91,7 +91,29 @@ const TermsOfService = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">7. Termination</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">7. Device Risk and Liability Disclaimer</h2>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              SuperLite.ai and all it's associated applications are provided on an "AS IS" and "AS AVAILABLE" basis.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              <strong>You use this application entirely at your own risk.</strong> In no event shall SuperLite.ai, its developers, contributors, or affiliates be liable for any damage to your device, including but not limited to: hardware damage, software corruption, data loss, battery degradation, overheating, storage issues, performance degradation, or any other device-related issues that may arise from using this application.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              By using SuperLite.ai, you acknowledge that:
+            </p>
+            <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-4 ml-4">
+              <li>AI model inference may consume significant device resources (CPU, RAM, storage, battery)</li>
+              <li>You are solely responsible for any consequences of using this application</li>
+              <li>SuperLite.ai makes no warranties regarding device compatibility or safety</li>
+              <li><strong>Use of this application is entirely voluntary and at your own discretion</strong></li>
+            </ul>
+            <p className="text-muted-foreground leading-relaxed">
+              If you do not agree to assume these risks, do not use this application.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">8. Termination</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               You may stop using our services at any time. We may terminate or suspend your access to our services immediately, without prior notice or liability, for any reason, including without limitation if you breach these Terms of Service.
             </p>
@@ -101,7 +123,7 @@ const TermsOfService = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">8. Modifications to Terms</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">9. Modifications to Terms</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               SuperLite.AI reserves the right to modify these Terms of Service at any time. We will notify users of material changes by updating the "Last Updated" date at the top of this page. Your continued use of our services after such modifications constitutes your acceptance of the modified terms.
             </p>
@@ -111,7 +133,7 @@ const TermsOfService = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">9. Governing Law</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">10. Governing Law</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               These Terms of Service shall be governed by and construed in accordance with the laws of India, without regard to its conflict of law provisions.
             </p>
@@ -121,7 +143,7 @@ const TermsOfService = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">10. Contact Information</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">11. Contact Information</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               If you have any questions or concerns about these Terms of Service, please contact us:
             </p>
