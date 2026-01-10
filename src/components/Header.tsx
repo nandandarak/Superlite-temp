@@ -1,52 +1,88 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { useAnalytics } from "@/hooks/use-analytics";
-import logo from "@/assets/logo.png";
 import ContactDialog from "./ContactDialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ChevronDown, Sparkles, Calculator } from "lucide-react";
 
 const Header = () => {
-  const { logButtonClick } = useAnalytics();
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
 
-  const handleContactUs = () => {
-    logButtonClick("Contact Us", "header");
-    setContactDialogOpen(true);
-  };
-
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-            <img src={logo} alt="SuperLite.AI Logo" className="h-10 w-10" />
-            <h1 className="text-2xl font-bold text-primary">
-              SuperLite<span className="text-action">.AI</span>
-            </h1>
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-8">
-            <a href="/#features" className="text-foreground/80 hover:text-foreground transition-colors">
-              Features
-            </a>
-            <a href="/#use-cases" className="text-foreground/80 hover:text-foreground transition-colors">
-              Use Cases
-            </a>
-            <a href="/privacy" className="text-foreground/80 hover:text-foreground transition-colors">
-              Privacy
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <Button 
-              variant="action" 
-              size="default"
-              onClick={handleContactUs}
-            >
-              Contact Us
-            </Button>
-          </div>
+    <header className="sticky top-0 z-50 bg-background-dark/95 backdrop-blur-sm border-b border-border-dark h-16 flex items-center justify-between px-6 lg:px-8">
+      <Link to="/" className="flex items-center gap-4 hover:opacity-80 transition-opacity">
+        <div className="size-8 bg-primary-orange/10 flex items-center justify-center rounded border border-primary-orange/20">
+          <span className="material-symbols-outlined text-primary-orange text-[20px]">hub</span>
         </div>
+        <h2 className="text-white text-lg font-bold tracking-tight font-display">
+          SuperLite<span className="text-primary-orange">.ai</span>
+        </h2>
+      </Link>
+      <nav className="hidden md:flex items-center gap-8">
+        <DropdownMenu>
+          <DropdownMenuTrigger className="text-sm font-medium text-text-dim hover:text-white transition-colors duration-150 font-mono uppercase tracking-wide flex items-center gap-1 outline-none">
+            Products
+            <ChevronDown className="w-4 h-4" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="bg-background-dark border-border-dark min-w-[360px] p-3">
+            <DropdownMenuItem asChild className="focus:bg-transparent p-0">
+              <Link 
+                to="/phoebe" 
+                className="cursor-pointer w-full group"
+              >
+                <div className="flex items-start gap-4 p-4 rounded-lg border border-border-dark/50 bg-background-dark/50 hover:border-primary-orange/30 hover:bg-background-dark transition-all duration-200 group-hover:shadow-lg group-hover:shadow-primary-orange/10">
+                  <div className="flex-shrink-0 mt-1">
+                    <div className="size-12 rounded-lg bg-primary-orange/10 border border-primary-orange/20 flex items-center justify-center group-hover:bg-primary-orange/20 transition-colors">
+                      <Sparkles className="w-6 h-6 text-primary-orange" />
+                    </div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-base font-semibold text-white mb-1 group-hover:text-primary-orange transition-colors">
+                      Phoebe by SuperLite.ai
+                    </h3>
+                    <p className="text-sm text-text-dim leading-relaxed">
+                      The on-device personal assistant that keeps your data private
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild className="focus:bg-transparent p-0 mt-2">
+              <Link 
+                to="/mathllm" 
+                className="cursor-pointer w-full group"
+              >
+                <div className="flex items-start gap-4 p-4 rounded-lg border border-border-dark/50 bg-background-dark/50 hover:border-primary-orange/30 hover:bg-background-dark transition-all duration-200 group-hover:shadow-lg group-hover:shadow-primary-orange/10">
+                  <div className="flex-shrink-0 mt-1">
+                    <div className="size-12 rounded-lg bg-primary-orange/10 border border-primary-orange/20 flex items-center justify-center group-hover:bg-primary-orange/20 transition-colors">
+                      <Calculator className="w-6 h-6 text-primary-orange" />
+                    </div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-base font-semibold text-white mb-1 group-hover:text-primary-orange transition-colors">
+                      MathLLM
+                    </h3>
+                    <p className="text-sm text-text-dim leading-relaxed">
+                      Advanced mathematical reasoning and problem-solving AI
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </nav>
+      <div className="flex items-center gap-3">
+        <button 
+          onClick={() => setContactDialogOpen(true)}
+          className="flex items-center justify-center rounded-lg h-9 px-4 bg-primary-orange text-white text-xs font-bold uppercase tracking-wider hover:bg-opacity-90 transition-all duration-150 border border-transparent hover:border-white/20"
+        >
+          <span>Contact Us</span>
+        </button>
       </div>
       <ContactDialog open={contactDialogOpen} onOpenChange={setContactDialogOpen} />
     </header>

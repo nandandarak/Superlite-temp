@@ -8,6 +8,8 @@ import PersonalInfo from "./pages/PersonalInfo";
 import Privacy from "./pages/Privacy";
 import DeleteAccount from "./pages/DeleteAccount";
 import TermsOfService from "./pages/TermsOfService";
+import MathLLM from "./pages/MathLLM";
+import Phoebe from "./pages/Phoebe";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +26,8 @@ const App = () => (
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/delete-account" element={<DeleteAccount />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="/mathllm" element={<MathLLM />} />
+          <Route path="/phoebe" element={<Phoebe />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

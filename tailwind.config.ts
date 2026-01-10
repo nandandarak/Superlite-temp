@@ -15,6 +15,8 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Inter', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -64,11 +66,23 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // New design system colors
+        "primary-orange": "#e67451",
+        "background-dark": "#0A0A0A",
+        "surface-dark": "#121212",
+        "border-dark": "#262626",
+        "text-dim": "#A3A3A3",
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        DEFAULT: "4px",
+        lg: "6px",
+        xl: "8px",
+        "old-lg": "var(--radius)",
+        "old-md": "calc(var(--radius) - 2px)",
+        "old-sm": "calc(var(--radius) - 4px)",
+      },
+      spacing: {
+        '128': '32rem',
       },
       keyframes: {
         "accordion-down": {

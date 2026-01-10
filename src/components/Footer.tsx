@@ -1,69 +1,21 @@
-import logo from "@/assets/logo.png";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-muted text-muted-foreground py-12 px-6">
-      <div className="container mx-auto max-w-7xl">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <img src={logo} alt="SuperLite.AI Logo" className="h-8 w-8" />
-              <h3 className="text-2xl font-bold text-foreground">
-                SuperLite<span className="text-action">.AI</span>
-              </h3>
-            </div>
-            <p className="text-sm leading-relaxed mb-2">
-              Empowering real-time, adaptive intelligence at the edge.
-            </p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Private. Scalable. Distributed. Offline.
-            </p>
-            <p className="text-xs leading-relaxed text-muted-foreground mt-2">
-              The Edge of AI Possibility
-            </p>
-          </div>
-
-          <div>
-            <h4 className="text-foreground font-semibold mb-4">Legal</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="/privacy" className="hover:text-action transition-colors">
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a href="/terms-of-service" className="hover:text-action transition-colors">
-                  Terms of Service
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-foreground font-semibold mb-4">Contact</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="mailto:help@superlite.ai" className="hover:text-action transition-colors">
-                  help@superlite.ai
-                </a>
-              </li>
-              <li>
-                <a href="tel:+919030503377" className="hover:text-action transition-colors">
-                  +91-9030503377
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="pt-8 border-t border-border text-center text-sm">
-          <p>&copy; {currentYear} SuperLite.AI. All rights reserved.</p>
-          <p className="mt-2 text-xs text-muted-foreground">
-            Building a fleet of small language models for B2B use-cases. Making every machine smarter with edge AI.
-          </p>
-        </div>
+    <footer className="bg-background-dark py-12 px-6 lg:px-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 border-t border-border-dark">
+      <div className="flex flex-col gap-2">
+        <h3 className="text-white font-bold tracking-tight font-display">SuperLite.ai</h3>
+        <p className="text-text-dim text-sm font-light">© {currentYear} SuperLite.ai</p>
+      </div>
+      <div className="flex flex-wrap gap-8 text-sm font-mono text-text-dim">
+        <a className="hover:text-primary-orange transition-colors" href="#" target="_blank" rel="noopener noreferrer">DOCS</a>
+        <a className="hover:text-primary-orange transition-colors" href="#" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        <a className="hover:text-primary-orange transition-colors" href="#" target="_blank" rel="noopener noreferrer">TWITTER</a>
+        <a className="hover:text-primary-orange transition-colors" href="#" target="_blank" rel="noopener noreferrer">STATUS</a>
+        <Link to="/terms-of-service" className="hover:text-primary-orange transition-colors">LEGAL</Link>
+        <Link to="/privacy" className="hover:text-primary-orange transition-colors">PRIVACY</Link>
       </div>
     </footer>
   );

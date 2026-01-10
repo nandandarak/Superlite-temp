@@ -1,10 +1,7 @@
 import { useEffect } from "react";
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import ValuePillars from "@/components/ValuePillars";
-import SuperLiteDifference from "@/components/SuperLiteDifference";
-import UseCases from "@/components/UseCases";
-import FinalCTA from "@/components/FinalCTA";
+import HeroSection from "@/components/HeroSection";
+import FeatureSections from "@/components/FeatureSections";
 import Footer from "@/components/Footer";
 import { useAnalytics } from "@/hooks/use-analytics";
 
@@ -16,13 +13,10 @@ const Index = () => {
   }, [logPageView]);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col w-full bg-background-dark relative">
       <Header />
-      <Hero />
-      <ValuePillars />
-      <SuperLiteDifference />
-      <UseCases />
-      <FinalCTA />
+      <HeroSection />
+      <FeatureSections />
       <Footer />
     </div>
   );
