@@ -105,6 +105,17 @@ const MathLLM = () => {
               <p className="text-lg text-text-dim max-w-2xl font-mono leading-relaxed">
                 Decompose visual mathematical problems into step-by-step reasoning.
               </p>
+              <div className="flex flex-wrap gap-4 pt-8">
+                <a
+                  href="/mathllm-playground"
+                  className="flex items-center justify-center rounded-lg h-12 px-6 bg-transparent border border-border-dark text-white text-sm font-bold uppercase tracking-wider hover:border-primary-orange hover:text-primary-orange transition-colors duration-150 group"
+                >
+                  <span className="mr-2">Open Playground</span>
+                  <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">
+                    arrow_forward
+                  </span>
+                </a>
+              </div>
             </motion.div>
           </div>
         </div>

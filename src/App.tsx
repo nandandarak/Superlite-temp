@@ -9,6 +9,7 @@ import Privacy from "./pages/Privacy";
 import DeleteAccount from "./pages/DeleteAccount";
 import TermsOfService from "./pages/TermsOfService";
 import MathLLM from "./pages/MathLLM";
+import MathLLMPlayground from "./pages/MathLLMPlayground";
 import Phoebe from "./pages/Phoebe";
 import NotFound from "./pages/NotFound";
 
@@ -27,6 +28,7 @@ const App = () => (
           <Route path="/delete-account" element={<DeleteAccount />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/mathllm" element={<MathLLM />} />
+          <Route path="/mathllm-playground" element={<MathLLMPlayground />} />
           <Route path="/phoebe" element={<Phoebe />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
