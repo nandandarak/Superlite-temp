@@ -164,12 +164,12 @@ const MathLLM = () => {
           >
             {[
               {
-                title: "On-Device Processing",
-                description: "Zero external dependencies. Complete data sovereignty.",
+                title: "Fast Processing",
+                description: "Lightning-fast response",
               },
               {
                 title: "Step-by-Step Logic",
-                description: "Transparent reasoning. Verifiable mathematical proofs.",
+                description: "Transparent reasoning. Verifiable proofs.",
               },
               {
                 title: "LaTeX Output",

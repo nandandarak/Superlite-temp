@@ -4,7 +4,7 @@ export function getApiBaseUrl() {
     return explicitBaseUrl;
   }
 
-  return import.meta.env.DEV ? "http://localhost:8000" : "https://api.superlite.ai";
+  return import.meta.env.DEV ? "http://localhost:8000" : "https://superlite-backend-473987724493.asia-south1.run.app";
 }
 
 export async function streamTextFromSseResponse(

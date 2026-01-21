@@ -64,7 +64,7 @@ const Header = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="text-base font-semibold text-white mb-1 group-hover:text-primary-orange transition-colors">
-                      MathLLM
+                      Ramanujan by SuperLite.ai
                     </h3>
                     <p className="text-sm text-text-dim leading-relaxed">
                       Advanced mathematical reasoning and problem-solving AI

@@ -1,5 +1,6 @@
 import { initializeApp, FirebaseApp } from 'firebase/app';
 import { getAnalytics, Analytics } from 'firebase/analytics';
+ import { getAuth, Auth } from 'firebase/auth';
 
 // Check if Firebase should be enabled
 const isFirebaseEnabled = import.meta.env.VITE_ENABLE_FIREBASE === 'true';
@@ -17,10 +18,12 @@ const firebaseConfig = {
 // Initialize Firebase only if enabled and config is valid
 let app: FirebaseApp | null = null;
 let analytics: Analytics | null = null;
+ let auth: Auth | null = null;
 
 if (isFirebaseEnabled && firebaseConfig.apiKey) {
   try {
     app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
     
     // Only initialize analytics in browser environment
     if (typeof window !== 'undefined') {
@@ -36,4 +39,5 @@ if (isFirebaseEnabled && firebaseConfig.apiKey) {
 }
 
 export { analytics };
+ export { auth };
 export default app;

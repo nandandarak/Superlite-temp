@@ -15,8 +15,9 @@ import { ImagePlus, Square, Trash2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type DragEvent } from "react";
+ import { useAuth } from "@/auth/AuthProvider";
 
-const DEFAULT_ENDPOINT_PATH = "/v1/chat/completions";
+const ENDPOINT_PATH = "/v1/chat/b2c/completions";
 const MODEL_OPTIONS = [
   { value: "Aryabhatta-v1", label: "Aryabhatta-v1", stream: false },
   { value: "Aryabhatta-v2", label: "Aryabhatta-v2", stream: true },
@@ -26,12 +27,11 @@ const DEFAULT_MODEL = MODEL_OPTIONS[1].value;
 const MathLLMPlayground = () => {
   const { toast } = useToast();
   const { logPageView } = useAnalytics();
+  const { getIdToken } = useAuth();
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  const [endpointPath, setEndpointPath] = useState(DEFAULT_ENDPOINT_PATH);
-  const [gatewayApiKey, setGatewayApiKey] = useState("");
   const [model, setModel] = useState<"Aryabhatta-v1" | "Aryabhatta-v2">(DEFAULT_MODEL);
   const [systemPrompt, setSystemPrompt] = useState(
     "You are a mathematics teachers named Divya, answer the questions and explain each steps along the way",
@@ -44,13 +44,6 @@ const MathLLMPlayground = () => {
   const [isStreaming, setIsStreaming] = useState(false);
 
   const apiBaseUrl = useMemo(() => getApiBaseUrl(), []);
-
-  useEffect(() => {
-    const envKey = import.meta.env.VITE_GATEWAY_API_KEY;
-    if (typeof envKey === "string" && envKey.length > 0) {
-      setGatewayApiKey(envKey);
-    }
-  }, []);
 
   const imagePreviewUrl = useMemo(() => {
     if (!imageFile) return null;
@@ -96,12 +89,9 @@ const MathLLMPlayground = () => {
     };
   }, [imagePreviewUrl]);
 
-  const normalizeEndpointPath = (path: string) => {
-    const trimmed = path.trim();
-    if (trimmed.length === 0) {
-      return DEFAULT_ENDPOINT_PATH;
-    }
-    return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  const clampTemperature = (value: number) => {
+    if (!Number.isFinite(value)) return 0.7;
+    return Math.max(0, Math.min(1, value));
   };
 
   const setImageFromFile = (file: File) => {
@@ -176,20 +166,20 @@ const MathLLMPlayground = () => {
     abortControllerRef.current = controller;
 
     try {
-      const normalizedPath = normalizeEndpointPath(endpointPath);
-      const url = `${apiBaseUrl}${normalizedPath}`;
+      const url = `${apiBaseUrl}${ENDPOINT_PATH}`;
 
-      if (gatewayApiKey.trim().length === 0) {
+      const idToken = await getIdToken();
+      if (!idToken) {
         toast({
-          title: "Missing API key",
-          description: "Set VITE_GATEWAY_API_KEY or paste the X-Gateway-API-Key in the playground.",
+          title: "Not authenticated",
+          description: "Please sign in again to continue.",
           variant: "destructive",
         });
         return;
       }
 
       const temperatureNumber = Number(temperature);
-      const resolvedTemperature = Number.isFinite(temperatureNumber) ? temperatureNumber : 0.7;
+      const resolvedTemperature = clampTemperature(temperatureNumber);
 
       const content: Array<Record<string, unknown>> = [];
       if (questionLatex.trim().length > 0) {
@@ -226,7 +216,7 @@ const MathLLMPlayground = () => {
         headers: {
           "Content-Type": "application/json",
           Accept: "text/event-stream",
-          "X-Gateway-API-Key": gatewayApiKey,
+          Authorization: `Bearer ${idToken}`,
         },
         body: JSON.stringify(payload),
         signal: controller.signal,
@@ -283,36 +273,8 @@ const MathLLMPlayground = () => {
             <Card className="bg-transparent border-border-dark rounded-lg">
               <CardHeader>
                 <CardTitle className="text-white">Input</CardTitle>
-                <CardDescription className="text-text-dim font-mono">
-                  Backend: <span className="font-mono text-xs text-primary-orange">{apiBaseUrl}</span>
-                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-              <div className="space-y-2">
-                <Label htmlFor="mathllm-key" className="text-white">X-Gateway-API-Key</Label>
-                <Input
-                  id="mathllm-key"
-                  type="password"
-                  value={gatewayApiKey}
-                  onChange={(e) => setGatewayApiKey(e.target.value)}
-                  placeholder="Set VITE_GATEWAY_API_KEY or paste here"
-                  disabled={isStreaming}
-                  className="bg-background-dark border-border-dark text-white font-mono"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="mathllm-endpoint" className="text-white">Endpoint path</Label>
-                <Input
-                  id="mathllm-endpoint"
-                  value={endpointPath}
-                  onChange={(e) => setEndpointPath(e.target.value)}
-                  placeholder={DEFAULT_ENDPOINT_PATH}
-                  disabled={isStreaming}
-                  className="bg-background-dark border-border-dark text-white font-mono"
-                />
-              </div>
-
               <div className="space-y-2">
                 <Label htmlFor="mathllm-model" className="text-white">Model</Label>
                 <Select value={model} onValueChange={(val) => setModel(val as "Aryabhatta-v1" | "Aryabhatta-v2")} disabled={isStreaming}>
@@ -346,6 +308,10 @@ const MathLLMPlayground = () => {
                 <Label htmlFor="mathllm-temp" className="text-white">Temperature</Label>
                 <Input
                   id="mathllm-temp"
+                  type="number"
+                  min={0}
+                  max={1}
+                  step="0.1"
                   value={temperature}
                   onChange={(e) => setTemperature(e.target.value)}
                   placeholder="0.7"
@@ -485,7 +451,7 @@ const MathLLMPlayground = () => {
                               {children}
                             </pre>
                           ),
-                          code: ({ inline, children, ...props }) =>
+                          code: ({ inline, children, ...props }: any) =>
                             inline ? (
                               <code {...props} className="rounded bg-black/40 px-1 py-0.5">
                                 {children}
