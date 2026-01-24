@@ -103,7 +103,7 @@ const FeatureSections = () => {
               </div>
               <div className="flex gap-4 mb-2">
                 <span className="text-text-dim select-none">06</span>
-                <span className="pl-12">"solver_engine": <span className="text-green-400">"Aryabhata-Math-v1"</span>,</span>
+                <span className="pl-12">"solver_engine": <span className="text-green-400">"Ramanujan-Math-v1"</span>,</span>
               </div>
               <div className="flex gap-4 mb-2">
                 <span className="text-text-dim select-none">07</span>

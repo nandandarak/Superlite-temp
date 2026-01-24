@@ -12,7 +12,7 @@ const HeroSection = () => {
         </div>
         <div className="flex flex-col gap-6">
           <h1 className="text-5xl lg:text-7xl font-bold tracking-tighter leading-[1.1] text-white font-display">
-            Vertical Intelligence.<br/>
+            Vertical Intelligence.<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-orange to-orange-200">
               Edge Native.
             </span>
@@ -25,7 +25,7 @@ const HeroSection = () => {
           {/* <a href="#models" className="flex items-center justify-center rounded-lg h-12 px-6 bg-white text-background-dark text-sm font-bold uppercase tracking-wider hover:bg-gray-200 transition-colors duration-150">
             View Documentation
           </a> */}
-          <a href="/mathllm" className="flex items-center justify-center rounded-lg h-12 px-6 bg-transparent border border-border-dark text-white text-sm font-bold uppercase tracking-wider hover:border-primary-orange hover:text-primary-orange transition-colors duration-150 group">
+          <a href="/models" className="flex items-center justify-center rounded-lg h-12 px-6 bg-transparent border border-border-dark text-white text-sm font-bold uppercase tracking-wider hover:border-primary-orange hover:text-primary-orange transition-colors duration-150 group">
             <span className="mr-2">Explore Models</span>
             <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">
               arrow_forward
