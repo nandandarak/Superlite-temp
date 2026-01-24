@@ -199,9 +199,9 @@ const ModelCard = ({
 
                 {/* Parameter Note */}
                 <div>
-                  <p className="text-primary-orange/80 font-mono text-xs tracking-wider uppercase bg-primary-orange/5 p-3 rounded border border-primary-orange/10 inline-block">
+                  {/* <p className="text-primary-orange/80 font-mono text-xs tracking-wider uppercase bg-primary-orange/5 p-3 rounded border border-primary-orange/10 inline-block">
                     Effective 20 billion parameters.
-                  </p>
+                  </p> */}
                 </div>
 
               </div>

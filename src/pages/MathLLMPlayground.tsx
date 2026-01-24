@@ -19,8 +19,8 @@ import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type DragEve
 
 const ENDPOINT_PATH = "/v1/chat/b2c/completions";
 const MODEL_OPTIONS = [
-  { value: "Aryabhatta-v1", label: "Aryabhatta-v1", stream: false },
-  { value: "Aryabhatta-v2", label: "Aryabhatta-v2", stream: true },
+  { value: "Ramanujan-v1", label: "Ramanujan-v1", stream: true },
+  { value: "Ramanujan-v2", label: "Ramanujan-v2", stream: true },
 ] as const;
 const DEFAULT_MODEL = MODEL_OPTIONS[1].value;
 
@@ -32,7 +32,7 @@ const MathLLMPlayground = () => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  const [model, setModel] = useState<"Aryabhatta-v1" | "Aryabhatta-v2">(DEFAULT_MODEL);
+  const [model, setModel] = useState<"Ramanujan-v1" | "Ramanujan-v2">(DEFAULT_MODEL);
   const [systemPrompt, setSystemPrompt] = useState(
     "You are a mathematics teachers named Divya, answer the questions and explain each steps along the way",
   );
@@ -277,7 +277,7 @@ const MathLLMPlayground = () => {
               <CardContent className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="mathllm-model" className="text-white">Model</Label>
-                <Select value={model} onValueChange={(val) => setModel(val as "Aryabhatta-v1" | "Aryabhatta-v2")} disabled={isStreaming}>
+                <Select value={model} onValueChange={(val) => setModel(val as "Ramanujan-v1" | "Ramanujan-v2")} disabled={isStreaming}>
                   <SelectTrigger
                     className="bg-background-dark border-border-dark text-white font-mono"
                   >

@@ -29,7 +29,7 @@ const Models = () => {
             isNew: true,
             contextWindow: "224K",
             capabilities: ["Chain of thought", "Complex reasoning", "Math"],
-            pricing: { input: "$0.7", cached: "$0.3", output: "$0.7" }
+            pricing: { input: "$0.7", cached: "$0.3", output: "$1.0" }
         },
     ];
 
