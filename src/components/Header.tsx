@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ContactDialog from "./ContactDialog";
+import { useAuth } from "@/auth/AuthProvider";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,6 +12,8 @@ import { ChevronDown, Sparkles, Calculator } from "lucide-react";
 
 const Header = () => {
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
+  const navigate = useNavigate();
+  const { user, signOutUser } = useAuth();
 
   return (
     <header className="sticky top-0 z-50 bg-background-dark/95 backdrop-blur-sm border-b border-border-dark h-16 flex items-center justify-between px-6 lg:px-8">
@@ -83,6 +86,18 @@ const Header = () => {
         >
           <span>Contact Us</span>
         </button>
+
+        {user ? (
+          <button
+            onClick={async () => {
+              await signOutUser();
+              navigate("/");
+            }}
+            className="flex items-center justify-center rounded-lg h-9 px-4 bg-transparent text-white text-xs font-bold uppercase tracking-wider transition-all duration-150 border border-border-dark hover:border-primary-orange hover:text-primary-orange"
+          >
+            <span>Sign out</span>
+          </button>
+        ) : null}
       </div>
       <ContactDialog open={contactDialogOpen} onOpenChange={setContactDialogOpen} />
     </header>

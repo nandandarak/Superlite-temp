@@ -1,9 +1,8 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/auth/AuthProvider";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 type LocationState = {
   from?: {
@@ -35,20 +34,69 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background-dark text-white">
-      <Header />
-      <main className="flex-1">
-        <div className="max-w-2xl mx-auto px-6 py-16">
-          <h1 className="text-4xl font-bold mb-4 tracking-tight font-display">Sign in</h1>
-          <p className="text-text-dim font-mono leading-relaxed mb-8">
-            You need to sign in with Google to access the MathLLM Playground.
-          </p>
-          <Button type="button" variant="action" onClick={handleLogin}>
-            Continue with Google
-          </Button>
+    <div className="min-h-screen bg-background-dark text-white">
+      <div className="relative min-h-screen flex items-center justify-center px-6 py-14">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-40 -left-40 size-[520px] rounded-full bg-primary-orange/10 blur-3xl" />
+          <div className="absolute -bottom-44 -right-44 size-[520px] rounded-full bg-primary-orange/10 blur-3xl" />
         </div>
-      </main>
-      <Footer />
+
+        <div className="relative w-full max-w-md">
+          <div className="flex items-center justify-center mb-8">
+            <Link to="/" className="flex items-center gap-4 hover:opacity-80 transition-opacity">
+              <div className="flex flex-col leading-tight">
+                <span className="text-white text-2xl font-bold tracking-tight font-display">
+                  SuperLite<span className="text-primary-orange">.ai</span>
+                </span>
+                <span className="text-xs text-text-dim font-mono">Secure sign-in</span>
+              </div>
+            </Link>
+          </div>
+
+          <Card className="border-border-dark bg-background-dark/70 backdrop-blur-sm shadow-xl shadow-black/30">
+            <CardHeader>
+              <CardTitle className="font-display text-2xl">Sign in to continue</CardTitle>
+              <CardDescription className="text-text-dim font-mono leading-relaxed">
+                Sign in with Google to access the MathLLM Playground.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button type="button" variant="action" onClick={handleLogin} className="w-full">
+                Continue with Google
+              </Button>
+
+              <div className="mt-6 space-y-3">
+                <p className="text-xs text-text-dim font-mono leading-relaxed">
+                  Your session helps us keep the playground secure and tie usage to your account.
+                </p>
+                <div className="grid grid-cols-1 gap-3">
+                  <div className="rounded-lg border border-border-dark bg-background-dark/40 p-4">
+                    <p className="text-xs text-white/90 font-mono leading-relaxed">
+                      Faster access to the Playground
+                    </p>
+                    <p className="text-[11px] text-text-dim font-mono leading-relaxed mt-1">
+                      No extra setup. Sign in and start solving.
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-border-dark bg-background-dark/40 p-4">
+                    <p className="text-xs text-white/90 font-mono leading-relaxed">
+                      Private by default
+                    </p>
+                    <p className="text-[11px] text-text-dim font-mono leading-relaxed mt-1">
+                      We only use your Google account for authentication.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+            <CardFooter className="flex-col items-start gap-2">
+              <Link to="/" className="text-xs text-text-dim hover:text-white transition-colors font-mono">
+                Back to home
+              </Link>
+            </CardFooter>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 };
