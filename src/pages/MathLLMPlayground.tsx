@@ -13,9 +13,11 @@ import { getApiBaseUrl, streamTextFromSseResponse } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { ImagePlus, Square, Trash2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
+import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
 import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type DragEvent } from "react";
- import { useAuth } from "@/auth/AuthProvider";
+import { useAuth } from "@/auth/AuthProvider";
 
 const ENDPOINT_PATH = "/v1/chat/b2c/completions";
 const MODEL_OPTIONS = [
@@ -23,6 +25,83 @@ const MODEL_OPTIONS = [
   { value: "Ramanujan-v1-thinking", label: "Ramanujan-v1-thinking", stream: true },
 ] as const;
 const DEFAULT_MODEL = MODEL_OPTIONS[1].value;
+
+function normalizeLatexInMarkdown(markdown: string) {
+  const lines = markdown.replaceAll("\\r\\n", "\\n").split("\\n");
+  const out: string[] = [];
+  let inCodeFence = false;
+  let inMathBlock = false;
+
+  const flushMath = () => {
+    if (inMathBlock) {
+      out.push("$$");
+      inMathBlock = false;
+    }
+  };
+
+  const isLikelyLatexLine = (line: string) => {
+    const trimmed = line.trim();
+    if (trimmed.length === 0) return false;
+    if (trimmed.startsWith("$$") || trimmed.startsWith("$")) return false;
+    if (trimmed.startsWith("\\[") || trimmed.startsWith("\\(") || trimmed.startsWith("\\]") || trimmed.startsWith("\\)")) return true;
+    if (trimmed.startsWith("\\begin{") || trimmed.startsWith("\\end{")) return true;
+    if (/^\\\\[A-Za-z]+/.test(trimmed)) return true;
+    if (/(\\frac\{|\\int|\\lim|\\sum|\\prod|\\sqrt\{|\\cdot|\\times|\\alpha|\\beta|\\gamma|\\theta|\\pi|\\sin|\\cos|\\tan|\\log|\\ln)/.test(trimmed)) {
+      return true;
+    }
+    return false;
+  };
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith("```")) {
+      flushMath();
+      inCodeFence = !inCodeFence;
+      out.push(line);
+      continue;
+    }
+
+    if (inCodeFence) {
+      out.push(line);
+      continue;
+    }
+
+    if (trimmed.startsWith("$$")) {
+      flushMath();
+      out.push(line);
+      continue;
+    }
+
+    if (inMathBlock) {
+      if (trimmed.length === 0) {
+        flushMath();
+        out.push(line);
+        continue;
+      }
+
+      if (isLikelyLatexLine(line)) {
+        out.push(line);
+        continue;
+      }
+
+      flushMath();
+      out.push(line);
+      continue;
+    }
+
+    if (isLikelyLatexLine(line)) {
+      out.push("$$");
+      inMathBlock = true;
+      out.push(line);
+      continue;
+    }
+
+    out.push(line);
+  }
+
+  flushMath();
+  return out.join("\\n");
+}
 
 const MathLLMPlayground = () => {
   const { toast } = useToast();
@@ -441,7 +520,8 @@ const MathLLMPlayground = () => {
                   ) : (
                     <div className="prose prose-invert max-w-none">
                       <ReactMarkdown
-                        remarkPlugins={[remarkGfm]}
+                        remarkPlugins={[remarkGfm, remarkMath]}
+                        rehypePlugins={[[rehypeKatex, { throwOnError: false, strict: "ignore" }]]}
                         components={{
                           pre: ({ children, ...props }) => (
                             <pre
@@ -461,7 +541,7 @@ const MathLLMPlayground = () => {
                             ),
                         }}
                       >
-                        {responseText}
+                        {normalizeLatexInMarkdown(responseText)}
                       </ReactMarkdown>
                     </div>
                   )}
