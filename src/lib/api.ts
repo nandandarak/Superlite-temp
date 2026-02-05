@@ -7,6 +7,55 @@ export function getApiBaseUrl() {
   return import.meta.env.DEV ? "http://localhost:8000" : "https://superlite-backend-473987724493.asia-south1.run.app";
 }
 
+export type PresignUploadResponse = {
+  upload_url: string;
+  gcs_uri: string;
+  object_path: string;
+  expires_in: number;
+};
+
+export async function presignAndUploadImage(params: {
+  apiBaseUrl: string;
+  idToken: string;
+  file: File;
+}): Promise<PresignUploadResponse> {
+  const { apiBaseUrl, idToken, file } = params;
+
+  const presignResponse = await fetch(`${apiBaseUrl}/v1/chat/uploads/presign`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${idToken}`,
+    },
+    body: JSON.stringify({
+      filename: file.name,
+      content_type: file.type,
+    }),
+  });
+
+  if (!presignResponse.ok) {
+    const errorText = await presignResponse.text();
+    throw new Error(errorText || `Presign request failed (${presignResponse.status})`);
+  }
+
+  const presignJson = (await presignResponse.json()) as PresignUploadResponse;
+
+  const uploadResponse = await fetch(presignJson.upload_url, {
+    method: "PUT",
+    headers: {
+      "Content-Type": file.type,
+    },
+    body: file,
+  });
+
+  if (!uploadResponse.ok) {
+    const errorText = await uploadResponse.text();
+    throw new Error(errorText || `Upload failed (${uploadResponse.status})`);
+  }
+
+  return presignJson;
+}
+
 export async function streamTextFromSseResponse(
   response: Response,
   onChunk: (chunk: string) => void,

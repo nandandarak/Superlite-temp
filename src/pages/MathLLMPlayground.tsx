@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useAnalytics } from "@/hooks/use-analytics";
 import { useToast } from "@/hooks/use-toast";
-import { getApiBaseUrl, streamTextFromSseResponse } from "@/lib/api";
+import { getApiBaseUrl, presignAndUploadImage, streamTextFromSseResponse } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { ImagePlus, Square, Trash2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
@@ -118,7 +118,6 @@ const MathLLMPlayground = () => {
   const [temperature, setTemperature] = useState("0.7");
   const [questionLatex, setQuestionLatex] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
-  const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
   const [responseText, setResponseText] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
 
@@ -127,32 +126,6 @@ const MathLLMPlayground = () => {
   const imagePreviewUrl = useMemo(() => {
     if (!imageFile) return null;
     return URL.createObjectURL(imageFile);
-  }, [imageFile]);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    if (!imageFile) {
-      setImageDataUrl(null);
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (cancelled) return;
-      const result = reader.result;
-      setImageDataUrl(typeof result === "string" ? result : null);
-    };
-    reader.onerror = () => {
-      if (cancelled) return;
-      setImageDataUrl(null);
-    };
-
-    reader.readAsDataURL(imageFile);
-
-    return () => {
-      cancelled = true;
-    };
   }, [imageFile]);
 
   useEffect(() => {
@@ -268,11 +241,16 @@ const MathLLMPlayground = () => {
         });
       }
 
-      if (imageFile && imageDataUrl) {
+      if (imageFile) {
+        const presignResult = await presignAndUploadImage({
+          apiBaseUrl,
+          idToken,
+          file: imageFile,
+        });
         content.push({
           type: "image_url",
           image_url: {
-            url: imageDataUrl,
+            url: presignResult.gcs_uri,
           },
         });
       }
