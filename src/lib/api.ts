@@ -1,10 +1,5 @@
 export function getApiBaseUrl() {
-  const explicitBaseUrl = import.meta.env.VITE_API_BASE_URL;
-  if (typeof explicitBaseUrl === "string" && explicitBaseUrl.length > 0) {
-    return explicitBaseUrl;
-  }
-
-  return import.meta.env.DEV ? "http://localhost:8000" : "https://superlite-backend-473987724493.asia-south1.run.app";
+  return import.meta.env.VITE_API_BASE_URL || "";
 }
 
 export type PresignUploadResponse = {

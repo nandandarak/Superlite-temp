@@ -18,13 +18,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!auth) {
+      console.error("Firebase Auth not initialized. Check your .env configuration.");
       setLoading(false);
-      setUser(null);
       return;
     }
 
-    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
-      setUser(nextUser);
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setUser(user);
       setLoading(false);
     });
 
@@ -36,24 +36,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       loading,
       getIdToken: async () => {
-        if (!auth) return null;
-        const currentUser = auth.currentUser;
-        if (!currentUser) return null;
-        return currentUser.getIdToken();
+        if (!user) return null;
+        return user.getIdToken();
       },
       signInWithGoogle: async () => {
-        if (!auth) {
-          throw new Error("Firebase auth is not configured");
-        }
         const provider = new GoogleAuthProvider();
         await signInWithPopup(auth, provider);
       },
       signOutUser: async () => {
-        if (!auth) return;
         await signOut(auth);
       },
     }),
-    [loading, user],
+    [user, loading],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
