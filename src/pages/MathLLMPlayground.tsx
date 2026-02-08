@@ -28,7 +28,7 @@ const MODEL_OPTIONS = [
 const DEFAULT_MODEL = MODEL_OPTIONS[1].value;
 
 function normalizeLatexInMarkdown(markdown: string) {
-  const lines = markdown.replaceAll("\r\n", "\n").split("\n");
+  const lines = markdown.replaceAll("\\r\\n", "\\n").split("\\n");
   const out: string[] = [];
   let inCodeFence = false;
   let inMathBlock = false;
@@ -42,21 +42,19 @@ function normalizeLatexInMarkdown(markdown: string) {
 
   const isLikelyLatexLine = (line: string) => {
     const trimmed = line.trim();
-    if (!trimmed) return false;
+    if (trimmed.length === 0) return false;
     if (trimmed.startsWith("$$") || trimmed.startsWith("$")) return false;
-    if (trimmed.startsWith("\\[")) return true;
-    if (trimmed.startsWith("\\(")) return true;
+    if (trimmed.startsWith("\\[") || trimmed.startsWith("\\(") || trimmed.startsWith("\\]") || trimmed.startsWith("\\)")) return true;
     if (trimmed.startsWith("\\begin{") || trimmed.startsWith("\\end{")) return true;
-    if (/^\\[A-Za-z]+/.test(trimmed)) return true;
-
-    return /(\\frac\{|\\int|\\lim|\\sum|\\prod|\\sqrt\{|\\cdot|\\times|\\alpha|\\beta|\\gamma|\\theta|\\pi|\\sin|\\cos|\\tan|\\log|\\ln)/.test(
-      trimmed,
-    );
+    if (/^\\\\[A-Za-z]+/.test(trimmed)) return true;
+    if (/(\\frac\{|\\int|\\lim|\\sum|\\prod|\\sqrt\{|\\cdot|\\times|\\alpha|\\beta|\\gamma|\\theta|\\pi|\\sin|\\cos|\\tan|\\log|\\ln)/.test(trimmed)) {
+      return true;
+    }
+    return false;
   };
 
   for (const line of lines) {
     const trimmed = line.trim();
-
     if (trimmed.startsWith("```")) {
       flushMath();
       inCodeFence = !inCodeFence;
@@ -76,7 +74,7 @@ function normalizeLatexInMarkdown(markdown: string) {
     }
 
     if (inMathBlock) {
-      if (!trimmed) {
+      if (trimmed.length === 0) {
         flushMath();
         out.push(line);
         continue;
@@ -103,9 +101,8 @@ function normalizeLatexInMarkdown(markdown: string) {
   }
 
   flushMath();
-  return out.join("\n");
+  return out.join("\\n");
 }
-
 
 const MathLLMPlayground = () => {
   const { toast } = useToast();
@@ -242,10 +239,17 @@ const MathLLMPlayground = () => {
       const resolvedTemperature = clampTemperature(temperatureNumber);
 
       // Parse advanced parameters
-      const maxTokensNum = parseInt(maxTokens) || 8192;
-      const topPNum = parseFloat(topP) || 0.95;
-      const topKNum = parseInt(topK) || 20;
-      const minPNum = parseFloat(minP) || 0.00;
+      const parsedMaxTokens = parseInt(maxTokens);
+      const maxTokensNum = isNaN(parsedMaxTokens) ? 8192 : parsedMaxTokens;
+
+      const parsedTopP = parseFloat(topP);
+      const topPNum = isNaN(parsedTopP) ? 0.95 : parsedTopP;
+
+      const parsedTopK = parseInt(topK);
+      const topKNum = isNaN(parsedTopK) ? 20 : parsedTopK;
+
+      const parsedMinP = parseFloat(minP);
+      const minPNum = isNaN(parsedMinP) ? 0.00 : parsedMinP;
 
       const content: Array<Record<string, unknown>> = [];
       if (questionLatex.trim().length > 0) {
@@ -285,6 +289,8 @@ const MathLLMPlayground = () => {
         min_p: minPNum,
         stream: MODEL_OPTIONS.find((opt) => opt.value === model)?.stream ?? true,
       };
+
+
 
       const response = await fetch(url, {
         method: "POST",
@@ -381,7 +387,7 @@ const MathLLMPlayground = () => {
               <Slider
                 max={32000}
                 step={1}
-                value={[parseInt(maxTokens) || 8192]}
+                value={[isNaN(parseInt(maxTokens)) ? 8192 : parseInt(maxTokens)]}
                 onValueChange={([val]) => setMaxTokens(val.toString())}
                 disabled={isStreaming}
                 className="[&_.bg-primary]:bg-white [&_.border-primary]:border-white/50 [&_.bg-secondary]:bg-white/10"
@@ -404,7 +410,7 @@ const MathLLMPlayground = () => {
               <Slider
                 max={1}
                 step={0.1}
-                value={[parseFloat(temperature) || 0.7]}
+                value={[isNaN(parseFloat(temperature)) ? 0.7 : parseFloat(temperature)]}
                 onValueChange={([val]) => setTemperature(val.toString())}
                 disabled={isStreaming}
                 className="[&_.bg-primary]:bg-white [&_.border-primary]:border-white/50 [&_.bg-secondary]:bg-white/10"
@@ -427,7 +433,7 @@ const MathLLMPlayground = () => {
               <Slider
                 max={1}
                 step={0.01}
-                value={[parseFloat(topP) || 0.95]}
+                value={[isNaN(parseFloat(topP)) ? 0.95 : parseFloat(topP)]}
                 onValueChange={([val]) => setTopP(val.toString())}
                 disabled={isStreaming}
                 className="[&_.bg-primary]:bg-white [&_.border-primary]:border-white/50 [&_.bg-secondary]:bg-white/10"
@@ -450,7 +456,7 @@ const MathLLMPlayground = () => {
               <Slider
                 max={100}
                 step={1}
-                value={[parseInt(topK) || 20]}
+                value={[isNaN(parseInt(topK)) ? 20 : parseInt(topK)]}
                 onValueChange={([val]) => setTopK(val.toString())}
                 disabled={isStreaming}
                 className="[&_.bg-primary]:bg-white [&_.border-primary]:border-white/50 [&_.bg-secondary]:bg-white/10"
@@ -473,7 +479,7 @@ const MathLLMPlayground = () => {
               <Slider
                 max={1}
                 step={0.01}
-                value={[parseFloat(minP) || 0.00]}
+                value={[isNaN(parseFloat(minP)) ? 0.00 : parseFloat(minP)]}
                 onValueChange={([val]) => setMinP(val.toString())}
                 disabled={isStreaming}
                 className="[&_.bg-primary]:bg-white [&_.border-primary]:border-white/50 [&_.bg-secondary]:bg-white/10"
@@ -531,31 +537,44 @@ const MathLLMPlayground = () => {
                   </p>
                 </div>
               ) : (
-                <div className="prose prose-invert max-w-none w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <ReactMarkdown
-                    remarkPlugins={[remarkGfm, remarkMath]}
-                    rehypePlugins={[[rehypeKatex, { throwOnError: false, strict: "ignore" }]]}
-                    components={{
-                      pre: ({ children, ...props }) => (
-                        <pre
-                          {...props}
-                          className="overflow-x-auto rounded-md border border-border-dark bg-black/40 p-4 my-4"
+                <div className="w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="flex items-start gap-4">
+                    <div className="flex-shrink-0 mt-1">
+                      <img
+                        src="/favicon.png"
+                        alt="Superlite.ai"
+                        className="w-8 h-8 rounded-full object-contain"
+                      />
+                    </div>
+                    <div className="flex-1 bg-white/5 border border-white/10 rounded-xl p-6 shadow-sm backdrop-blur-sm">
+                      <div className="prose prose-invert max-w-none w-full">
+                        <ReactMarkdown
+                          remarkPlugins={[remarkGfm, remarkMath]}
+                          rehypePlugins={[[rehypeKatex, { throwOnError: false, strict: "ignore" }]]}
+                          components={{
+                            pre: ({ children, ...props }) => (
+                              <pre
+                                {...props}
+                                className="overflow-x-auto rounded-md border border-border-dark bg-black/40 p-4 my-4"
+                              >
+                                {children}
+                              </pre>
+                            ),
+                            code: ({ inline, children, ...props }: any) =>
+                              inline ? (
+                                <code {...props} className="rounded bg-white/10 px-1.5 py-0.5 text-sm font-mono text-primary-orange/90">
+                                  {children}
+                                </code>
+                              ) : (
+                                <code {...props}>{children}</code>
+                              ),
+                          }}
                         >
-                          {children}
-                        </pre>
-                      ),
-                      code: ({ inline, children, ...props }: any) =>
-                        inline ? (
-                          <code {...props} className="rounded bg-white/10 px-1.5 py-0.5 text-sm font-mono text-primary-orange/90">
-                            {children}
-                          </code>
-                        ) : (
-                          <code {...props}>{children}</code>
-                        ),
-                    }}
-                  >
-                    {normalizeLatexInMarkdown(responseText)}
-                  </ReactMarkdown>
+                          {normalizeLatexInMarkdown(responseText)}
+                        </ReactMarkdown>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
