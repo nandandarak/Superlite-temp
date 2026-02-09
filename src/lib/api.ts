@@ -1,5 +1,5 @@
 export function getApiBaseUrl() {
-  return import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+  return "https://superlite-backend-473987724493.asia-south1.run.app";
 }
 
 export type PresignUploadResponse = {

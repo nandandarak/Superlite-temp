@@ -1,8 +1,7 @@
 import Header from "@/components/Header";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -12,7 +11,7 @@ import { useAnalytics } from "@/hooks/use-analytics";
 import { useToast } from "@/hooks/use-toast";
 import { getApiBaseUrl, presignAndUploadImage, streamTextFromSseResponse } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import { ImagePlus, Square, Trash2 } from "lucide-react";
+import { ImagePlus, Square, Trash2, Send, User } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
@@ -104,6 +103,14 @@ function normalizeLatexInMarkdown(markdown: string) {
   return out.join("\\n");
 }
 
+interface Message {
+  role: "user" | "assistant";
+  content: string;
+  image?: string;
+  imageName?: string;
+  remoteImageUri?: string;
+}
+
 const MathLLMPlayground = () => {
   const { toast } = useToast();
   const { logPageView } = useAnalytics();
@@ -111,8 +118,18 @@ const MathLLMPlayground = () => {
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const [model, setModel] = useState<"Ramanujan-v1-instruct" | "Ramanujan-v1-thinking">(DEFAULT_MODEL);
+  const location = useLocation();
+  const [model, setModel] = useState<"Ramanujan-v1-instruct" | "Ramanujan-v1-thinking">(() => {
+    if (location.state?.selectedModel) {
+      const passed = location.state.selectedModel.toLowerCase();
+      // normalized check
+      const found = MODEL_OPTIONS.find(opt => opt.value.toLowerCase() === passed);
+      if (found) return found.value;
+    }
+    return DEFAULT_MODEL;
+  });
   const [systemPrompt, setSystemPrompt] = useState(
     "You are a mathematics teachers named Divya, answer the questions and explain each steps along the way",
   );
@@ -123,7 +140,7 @@ const MathLLMPlayground = () => {
   const [minP, setMinP] = useState("0.00");
   const [questionLatex, setQuestionLatex] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
-  const [responseText, setResponseText] = useState("");
+  const [messages, setMessages] = useState<Message[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
 
   const apiBaseUrl = useMemo(() => getApiBaseUrl(), []);
@@ -139,12 +156,18 @@ const MathLLMPlayground = () => {
 
   useEffect(() => {
     return () => {
-      if (imagePreviewUrl) {
-        URL.revokeObjectURL(imagePreviewUrl);
-      }
-      abortControllerRef.current?.abort();
+      // Cleanup object URL only if we are unmounting or changing file
+      // We don't want to revoke immediately if we are just submitting
     };
-  }, [imagePreviewUrl]);
+  }, []);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
 
   const clampTemperature = (value: number) => {
     if (!Number.isFinite(value)) return 0.7;
@@ -201,8 +224,58 @@ const MathLLMPlayground = () => {
     setIsStreaming(false);
   };
 
-  const handleSubmit = async () => {
-    const hasAnyInput = questionLatex.trim().length > 0 || !!imageFile;
+  // Helper to identify retry commands
+  const isRetryCommand = (text: string) => {
+    const normalized = text.trim().toLowerCase();
+    return normalized === "try again" || normalized === "retry" || normalized === "regenerate";
+  };
+
+  const handleRegenerate = () => {
+    // Find last SUBSTANTIVE user message (skip "try again" messages)
+    const reversedMessages = [...messages].reverse();
+    // We want the last message that IS from user AND IS NOT a retry command
+    // But if the user just typed "try again", we want to regenerate *what came before that*.
+    // So if the last message in history is "try again", we skip it.
+
+    let lastUserMessage = reversedMessages.find(m => m.role === "user" && !isRetryCommand(m.content));
+
+    // Fallback: if somehow everything is "try again", maybe allow it (shouldn't happen with normal usage)
+    if (lastUserMessage) {
+      // Re-submit the content, image, and remote URI of the original message
+      handleSubmit(lastUserMessage.content, lastUserMessage.image, lastUserMessage.remoteImageUri);
+    }
+  };
+
+  const handleSubmit = async (overrideQuestion?: string, overrideImage?: string, overrideRemoteImageUri?: string) => {
+    let inputContent = overrideQuestion ?? questionLatex;
+    const inputImageFile = overrideQuestion ? null : imageFile;
+    const isOverride = !!overrideQuestion;
+
+    // Check if the current input is a retry command itself
+    const isRetryInput = isRetryCommand(inputContent) && !inputImageFile && !isOverride;
+
+    let payloadContent: string;
+    let payloadRemoteImageUri: string | undefined;
+
+    if (isRetryInput) {
+      // If the user typed "try again", we need to find what they want to try again
+      // Look back in history for the last substantive message
+      const lastUserMessage = [...messages].reverse().find(m => m.role === "user" && !isRetryCommand(m.content));
+      if (lastUserMessage) {
+        // We use the OLD content for the API payload, but we'll still render "try again" in the UI (see below)
+        payloadContent = lastUserMessage.content;
+        payloadRemoteImageUri = lastUserMessage.remoteImageUri;
+      } else {
+        // No previous context? Just send "try again" (will likely fail contextually, but correctly handled)
+        payloadContent = inputContent;
+        payloadRemoteImageUri = undefined;
+      }
+    } else {
+      payloadContent = inputContent;
+      payloadRemoteImageUri = overrideRemoteImageUri;
+    }
+
+    const hasAnyInput = inputContent.trim().length > 0 || !!inputImageFile || (isOverride && (!!overrideImage || !!overrideRemoteImageUri));
     if (!hasAnyInput) {
       toast({
         title: "Add an image or a question",
@@ -216,8 +289,42 @@ const MathLLMPlayground = () => {
       stopStreaming();
     }
 
-    setResponseText("");
+    // Capture current values to use (for UI rendering)
+    const currentQuestion = inputContent;
+    const currentImageFile = inputImageFile;
+    const currentImagePreview = overrideImage ?? imagePreviewUrl;
+
+    // For Logic/Payload, use the resolved payload values
+    // If it was a retry input, we want to USE the old payload content/uri, but RENDER the new input ("try again") logic is tricky.
+    // Actually, if we intercept here, we should update `currentRemoteImageUri` to use the payload one if available.
+
+    let currentRemoteImageUri = payloadRemoteImageUri; // This comes from our search above
+
+    // Reset Input State only if it's a new submission
+    if (!isOverride) {
+      setQuestionLatex("");
+      setImageFile(null);
+    }
+
     setIsStreaming(true);
+
+    // 1. Add User Message
+    const userMessage: Message = {
+      role: "user",
+      content: currentQuestion,
+      image: currentImagePreview || undefined,
+      imageName: currentImageFile?.name,
+      // We don't have the new URI yet for a fresh file, but we might for regeneration
+      remoteImageUri: currentRemoteImageUri,
+    };
+
+    // Add User Message and Placeholder Assistant Message
+    setMessages((prev) => [
+      ...prev,
+      userMessage,
+      { role: "assistant", content: "" }
+    ]);
+
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
@@ -232,6 +339,7 @@ const MathLLMPlayground = () => {
           description: "Please sign in again to continue.",
           variant: "destructive",
         });
+        setIsStreaming(false);
         return;
       }
 
@@ -252,23 +360,46 @@ const MathLLMPlayground = () => {
       const minPNum = isNaN(parsedMinP) ? 0.00 : parsedMinP;
 
       const content: Array<Record<string, unknown>> = [];
-      if (questionLatex.trim().length > 0) {
+      // Use payloadContent (which might be the old message) for the API request
+      if (payloadContent.trim().length > 0) {
         content.push({
           type: "text",
-          text: questionLatex,
+          text: payloadContent,
         });
       }
 
-      if (imageFile) {
+      if (currentImageFile) {
         const presignResult = await presignAndUploadImage({
           apiBaseUrl,
           idToken,
-          file: imageFile,
+          file: currentImageFile,
         });
+
+        // Store the GCS URI for future context retention (regenerate)
+        currentRemoteImageUri = presignResult.gcs_uri;
+
+        // Update the user message in state with the new URI so it can be used for regeneration later
+        setMessages(prev => {
+          const newMsgs = [...prev];
+          const lastUserIdx = newMsgs.map(m => m.role).lastIndexOf("user");
+          if (lastUserIdx !== -1) {
+            newMsgs[lastUserIdx] = { ...newMsgs[lastUserIdx], remoteImageUri: currentRemoteImageUri };
+          }
+          return newMsgs;
+        });
+
         content.push({
           type: "image_url",
           image_url: {
             url: presignResult.gcs_uri,
+          },
+        });
+      } else if (currentRemoteImageUri) {
+        // REGENERATION CASE: Use the existing remote URI
+        content.push({
+          type: "image_url",
+          image_url: {
+            url: currentRemoteImageUri,
           },
         });
       }
@@ -290,7 +421,16 @@ const MathLLMPlayground = () => {
         stream: MODEL_OPTIONS.find((opt) => opt.value === model)?.stream ?? true,
       };
 
-
+      console.log("📦 MathLLM Request Payload:", {
+        model: payload.model,
+        temperature: payload.temperature,
+        max_tokens: payload.max_tokens,
+        top_p: payload.top_p,
+        top_k: payload.top_k,
+        min_p: payload.min_p,
+        messages: payload.messages,
+        full_payload: payload
+      });
 
       const response = await fetch(url, {
         method: "POST",
@@ -311,7 +451,30 @@ const MathLLMPlayground = () => {
       await streamTextFromSseResponse(
         response,
         (chunk) => {
-          setResponseText((prev) => prev + chunk);
+          // STRICT OUTPUT SANITIZATION
+          if (!chunk || chunk.trim().length === 0) return;
+
+          if (chunk.trim().startsWith("{")) {
+            try {
+              const parsed = JSON.parse(chunk);
+              if (parsed.id || parsed.object || parsed.created || parsed.model || parsed.choices) {
+                return;
+              }
+            } catch (e) {
+              // Not valid JSON
+            }
+          }
+
+          if (chunk.includes("[DONE]")) return;
+
+          setMessages((prev) => {
+            const newMessages = [...prev];
+            const lastMessage = newMessages[newMessages.length - 1];
+            if (lastMessage.role === "assistant") {
+              lastMessage.content += chunk;
+            }
+            return newMessages;
+          });
         },
         controller.signal,
       );
@@ -326,6 +489,17 @@ const MathLLMPlayground = () => {
         description: message,
         variant: "destructive",
       });
+
+      // Append error message to assistant response
+      setMessages((prev) => {
+        const newMessages = [...prev];
+        const lastMessage = newMessages[newMessages.length - 1];
+        if (lastMessage.role === "assistant") {
+          lastMessage.content += `\n\n*[Error: ${message}]*`;
+        }
+        return newMessages;
+      });
+
     } finally {
       abortControllerRef.current = null;
       setIsStreaming(false);
@@ -338,7 +512,7 @@ const MathLLMPlayground = () => {
 
       <main className="flex-1 flex min-h-0">
         {/* Sidebar - Configuration */}
-        <div className="w-[300px] flex-shrink-0 border-r border-border-dark flex flex-col bg-background-dark p-4 gap-6 overflow-y-auto z-10">
+        <div className="w-[300px] flex-shrink-0 border-r border-border-dark flex flex-col bg-background-dark p-4 gap-6 overflow-y-auto z-10 hidden md:flex">
           {/* Model Selection */}
           <div className="space-y-2">
             <Label htmlFor="mathllm-model" className="text-text-dim text-xs font-semibold uppercase tracking-wider">Model</Label>
@@ -506,101 +680,170 @@ const MathLLMPlayground = () => {
           </div>
         </div>
 
-        {/* Main Content Area */}
+        {/* Main Chat Area */}
         <div className="flex-1 flex flex-col min-w-0 bg-background-dark relative">
-          {/* Response / Placeholder Area */}
-          <ScrollArea className="flex-1 w-full">
-            <div className="min-h-full flex flex-col p-8 pb-32 max-w-4xl mx-auto w-full">
 
-              {/* Header Text */}
-              <div className="mb-12 space-y-4">
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-primary-orange" />
-                  <span className="text-xs font-mono text-primary-orange uppercase tracking-wider">MATHLLM PLAYGROUND</span>
-                </div>
-                <h1 className="text-4xl font-bold tracking-tight font-display text-white">Test the Vision-to-Logic API</h1>
-                <p className="font-mono text-text-dim border-l-2 border-border-dark pl-4 italic">
-                  "Paste/upload a math problem image or ask a question directly in LaTeX. <br />
-                  Responses stream as they are generated."
-                </p>
-              </div>
+          <ScrollArea className="flex-1 w-full" ref={messagesEndRef}>
+            <div className="flex flex-col min-h-full max-w-4xl mx-auto w-full p-4 pb-0">
 
-              {/* Output Content */}
-              {responseText.trim().length === 0 ? (
-                <div className="flex-1 flex flex-col items-center justify-center min-h-[300px] text-text-dim animate-in fade-in duration-700">
+              {/* Welcome Screen (Only show if no messages) */}
+              {messages.length === 0 && (
+                <div className="flex-1 flex flex-col items-center justify-center min-h-[50vh] text-text-dim animate-in fade-in duration-700 mt-20">
                   <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-6 border border-white/10 shadow-2xl">
                     <span className="font-serif italic text-3xl text-white/40">Σ</span>
                   </div>
-                  <h3 className="text-lg font-medium text-white mb-2">Ready to Calculate</h3>
-                  <p className="text-sm text-center max-w-sm opacity-60">
-                    Enter a math problem in LaTeX or upload an image to get started with the reasoning engine.
+                  <h1 className="text-4xl font-bold tracking-tight font-display text-white mb-4">MathLLM Playground</h1>
+                  <p className="text-lg text-center max-w-lg opacity-80 mb-8">
+                    Test the vision-to-logic API. Upload math problems or ask questions in LaTeX.
                   </p>
-                </div>
-              ) : (
-                <div className="w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 mt-1">
-                      <img
-                        src="/favicon.png"
-                        alt="Superlite.ai"
-                        className="w-8 h-8 rounded-full object-contain"
-                      />
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-2xl">
+                    <div className="bg-white/5 border border-white/10 p-4 rounded-xl hover:bg-white/10 transition-colors cursor-pointer" onClick={() => setQuestionLatex("Solve \\int x^2 dx")}>
+                      <div className="text-sm font-medium text-white mb-1">Calculus</div>
+                      <div className="text-xs text-text-dim">"Solve \int x^2 dx"</div>
                     </div>
-                    <div className="flex-1 bg-white/5 border border-white/10 rounded-xl p-6 shadow-sm backdrop-blur-sm">
-                      <div className="prose prose-invert max-w-none w-full">
-                        <ReactMarkdown
-                          remarkPlugins={[remarkGfm, remarkMath]}
-                          rehypePlugins={[[rehypeKatex, { throwOnError: false, strict: "ignore" }]]}
-                          components={{
-                            pre: ({ children, ...props }) => (
-                              <pre
-                                {...props}
-                                className="overflow-x-auto rounded-md border border-border-dark bg-black/40 p-4 my-4"
-                              >
-                                {children}
-                              </pre>
-                            ),
-                            code: ({ inline, children, ...props }: any) =>
-                              inline ? (
-                                <code {...props} className="rounded bg-white/10 px-1.5 py-0.5 text-sm font-mono text-primary-orange/90">
-                                  {children}
-                                </code>
-                              ) : (
-                                <code {...props}>{children}</code>
-                              ),
-                          }}
-                        >
-                          {normalizeLatexInMarkdown(responseText)}
-                        </ReactMarkdown>
-                      </div>
+                    <div className="bg-white/5 border border-white/10 p-4 rounded-xl hover:bg-white/10 transition-colors cursor-pointer" onClick={() => setQuestionLatex("Explain Euler's Identity")}>
+                      <div className="text-sm font-medium text-white mb-1">Concepts</div>
+                      <div className="text-xs text-text-dim">"Explain Euler's Identity"</div>
                     </div>
                   </div>
                 </div>
               )}
+
+              {/* Message List */}
+              <div className="flex flex-col gap-6 py-8">
+                {messages.map((msg, index) => (
+                  <div
+                    key={index}
+                    className={cn(
+                      "flex w-full items-start gap-3 animate-in fade-in slide-in-from-bottom-2 duration-300",
+                      msg.role === "user" ? "justify-end" : "justify-start"
+                    )}
+                  >
+                    {/* Assistant Avatar */}
+                    {msg.role === "assistant" && (
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden bg-primary-orange/20 border border-primary-orange/30 flex items-center justify-center mt-1">
+                        <img src="/favicon.png" alt="AI" className="w-full h-full object-cover" />
+                      </div>
+                    )}
+
+                    {/* Message Bubble */}
+                    <div
+                      className={cn(
+                        "flex flex-col max-w-[85%] md:max-w-[70%] rounded-2xl p-4 shadow-sm overflow-hidden",
+                        msg.role === "user"
+                          ? "bg-[#2A2A2A] text-white rounded-tr-sm border border-white/10"
+                          : "bg-white/5 text-gray-100 rounded-tl-sm border border-white/5"
+                      )}
+                    >
+                      {/* User Image Attachment */}
+                      {msg.role === "user" && msg.image && (
+                        <div className="mb-3 rounded-lg overflow-hidden border border-white/10 bg-black/50">
+                          <img src={msg.image} alt="Attachment" className="max-w-full max-h-[300px] object-contain" />
+                        </div>
+                      )}
+
+                      {/* Content */}
+                      <div className={cn(
+                        "prose prose-invert max-w-none text-base leading-relaxed w-full",
+                        "break-words [overflow-wrap:anywhere]",
+                        msg.role === "user" ? "text-white" : "text-gray-100"
+                      )}>
+                        {msg.role === "user" ? (
+                          <div className="whitespace-pre-wrap">{msg.content}</div>
+                        ) : (
+                          <ReactMarkdown
+                            remarkPlugins={[remarkGfm, remarkMath]}
+                            rehypePlugins={[[rehypeKatex, { throwOnError: false, strict: "ignore" }]]}
+                            components={{
+                              pre: ({ children, ...props }) => (
+                                <pre
+                                  {...props}
+                                  className="overflow-x-auto rounded-md border border-border-dark bg-black/40 p-4 my-4"
+                                >
+                                  {children}
+                                </pre>
+                              ),
+                              code: ({ inline, children, ...props }: any) =>
+                                inline ? (
+                                  <code {...props} className="rounded bg-white/10 px-1.5 py-0.5 text-sm font-mono text-primary-orange/90 break-all">
+                                    {children}
+                                  </code>
+                                ) : (
+                                  <code {...props}>{children}</code>
+                                ),
+                              p: ({ children }) => <p className="mb-4 last:mb-0">{children}</p>,
+                              ul: ({ children }) => <ul className="pl-4 my-4 list-disc marker:text-primary-orange">{children}</ul>,
+                              ol: ({ children }) => <ol className="pl-4 my-4 list-decimal marker:text-primary-orange">{children}</ol>,
+                            }}
+                          >
+                            {normalizeLatexInMarkdown(msg.content)}
+                          </ReactMarkdown>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* User Avatar */}
+                    {msg.role === "user" && (
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden bg-white/10 flex items-center justify-center mt-1">
+                        <User className="h-5 w-5 text-white/50" />
+                      </div>
+                    )}
+                  </div>
+                ))}
+
+
+
+
+                {/* Regenerate Button */}
+                {!isStreaming && messages.length > 0 && messages[messages.length - 1].role === "assistant" && (
+                  <div className="flex justify-center mt-2 w-full animate-in fade-in duration-300">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={handleRegenerate}
+                      className="text-xs text-text-dim hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5 h-8 rounded-full px-4 border border-white/5 bg-[#111]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-rotate-cw"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg>
+                      Regenerate
+                    </Button>
+                  </div>
+                )}
+
+                {/* Scroll Anchor */}
+                <div ref={messagesEndRef} className="h-4" />
+              </div>
             </div>
           </ScrollArea>
 
-          {/* Bottom Chat Bar */}
-          <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background-dark via-background-dark to-transparent pt-12">
+          {/* Input Area */}
+          <div className="p-4 bg-background-dark/95 backdrop-blur border-t border-border-dark z-20">
             <div className="max-w-4xl mx-auto relative">
-              {/* Image Preview Floating above Input */}
-              {imagePreviewUrl && (
-                <div className="absolute bottom-full left-0 mb-4 p-2 bg-background-dark border border-border-dark rounded-lg flex items-center gap-3 shadow-xl animate-in fade-in zoom-in-95 duration-200">
-                  <img src={imagePreviewUrl} alt="Preview" className="h-16 w-auto rounded border border-white/10" />
-                  <div className="flex flex-col gap-1 pr-2">
-                    <span className="text-xs text-white font-medium truncate max-w-[150px]">{imageFile?.name}</span>
+
+              {/* Input Box */}
+              <div className="relative rounded-2xl border border-border-dark bg-[#1A1A1A] focus-within:border-white/20 transition-all shadow-lg flex flex-col p-3 gap-2">
+
+                {/* Image Preview inside Input */}
+                {imagePreviewUrl && (
+                  <div className="relative group w-fit">
+                    <div className="relative overflow-hidden rounded-xl border border-white/10">
+
+                      <img
+                        src={imagePreviewUrl}
+                        alt="Preview"
+                        className="h-14 w-auto object-cover opacity-90 transition-opacity hover:opacity-100 max-w-[160px] max-h-[120px] rounded-lg"
+                      />
+                    </div>
                     <button
                       onClick={() => setImageFile(null)}
-                      className="text-xs text-red-400 hover:text-red-300 flex items-center gap-1 hover:underline"
+                      className="absolute -top-1.5 -right-1.5 bg-black/50 hover:bg-black/80 text-white rounded-full p-0.5 border border-white/20 transition-all shadow-sm z-10"
+                      title="Remove image"
                     >
-                      <Trash2 className="h-3 w-3" /> Remove
+                      <Trash2 className="h-3 w-3" />
                     </button>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Use native HTML form for submit handling */}
-              <div className="relative rounded-2xl border border-border-dark bg-secondary-dark/50 focus-within:border-white/20 transition-all shadow-lg backdrop-blur-sm">
                 <Textarea
                   value={questionLatex}
                   onChange={(e) => setQuestionLatex(e.target.value)}
@@ -611,54 +854,58 @@ const MathLLMPlayground = () => {
                       if (!isStreaming) handleSubmit();
                     }
                   }}
-                  placeholder="Ask a question (LaTeX supported)..."
-                  className="min-h-[60px] max-h-[200px] w-full bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 !outline-none shadow-none resize-none py-4 pl-4 pr-32 text-base caret-white"
+                  autoFocus
+                  placeholder="Ask a mathematical question..."
+                  className="min-h-[24px] max-h-[200px] w-full bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 !outline-none shadow-none resize-none p-0 text-base caret-primary-orange text-white placeholder:text-gray-500 leading-relaxed custom-scrollbar"
                   disabled={isStreaming}
                 />
 
-                {/* Input Actions */}
-                <div className="absolute bottom-3 right-3 flex items-center gap-2">
-                  <Input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) => handleFilePicked(e.target.files)}
-                    disabled={isStreaming}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={isStreaming}
-                    className="p-2 text-text-dim hover:text-white hover:bg-white/10 rounded-lg transition-colors"
-                    title="Upload Image"
-                  >
-                    <ImagePlus className="h-5 w-5" />
-                  </button>
+                <div className="flex justify-between items-center pt-2">
+                  <div className="flex items-center gap-2">
+                    <Input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => handleFilePicked(e.target.files)}
+                      disabled={isStreaming}
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={isStreaming}
+                      className="h-8 w-8 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg -ml-2"
+                      title="Upload Image"
+                    >
+                      <ImagePlus className="h-5 w-5" />
+                    </Button>
+                  </div>
 
                   <Button
                     size="icon"
-                    onClick={isStreaming ? stopStreaming : handleSubmit}
-                    variant={isStreaming ? "destructive" : "default"}
+                    onClick={() => isStreaming ? stopStreaming() : handleSubmit()}
+                    variant={isStreaming ? "default" : "default"}
                     className={cn(
-                      "h-9 w-9 rounded-lg transition-all",
-                      !isStreaming ? "bg-white text-black hover:bg-gray-200" : ""
+                      "h-8 w-8 rounded-lg transition-all",
+                      isStreaming
+                        ? "bg-red-500/10 text-red-500 hover:bg-red-500/20"
+                        : "bg-white text-black hover:bg-gray-200"
                     )}
                     disabled={!isStreaming && questionLatex.trim().length === 0 && !imageFile}
                   >
                     {isStreaming ? (
                       <Square className="h-4 w-4 fill-current" />
                     ) : (
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-                        <path d="M3.478 2.404a.75.75 0 0 0-.926.941l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.404Z" />
-                      </svg>
+                      <Send className="h-4 w-4" />
                     )}
                   </Button>
                 </div>
               </div>
 
-              <div className="text-center mt-3 text-xs text-text-dim/40 font-mono">
-                Aryabhatta-v2 can solve complex math problems.
+              <div className="text-center mt-3 text-[10px] text-gray-500 font-mono">
+                AI can make mistakes. Please double check important results.
               </div>
             </div>
           </div>
