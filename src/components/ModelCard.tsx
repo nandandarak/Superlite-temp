@@ -116,7 +116,7 @@ const ModelCard = ({
                     className="bg-primary-orange hover:bg-primary-orange/90 text-white font-semibold flex-1 md:flex-none md:w-48"
                     onClick={(e) => {
                       e.stopPropagation();
-                      navigate('/mathllm-playground');
+                      navigate('/mathllm-playground', { state: { selectedModel: name } });
                     }}
                   >
                     🚀 Open in Playground
